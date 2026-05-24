@@ -15,7 +15,7 @@ class NivelAcessoSeeder extends Seeder
     public function run(): void
     {
         $n = new NiveisAcesssoController();
-        $n->save(request()->merge(['nome' => 'Cliente']));
         $n->save(request()->merge(['nome' => 'Administrador']));
+        $n->save(request()->merge(['nome' => 'Cliente']));
     }
 }
