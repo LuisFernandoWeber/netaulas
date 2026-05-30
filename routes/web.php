@@ -13,6 +13,15 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 */
 
+// Substitui o dashboard do Breeze
+Route::get('/dashboard', function () {
+    if (auth()->user()->isAdmin()) {
+        return redirect()->route('admin.admin_pagina');
+    }
+    return redirect()->route('cliente.pagina_principal');
+})->middleware(['auth'])->name('dashboard');
+
+// Perfil de acesso
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -28,6 +37,13 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
 //Rotas de cliente
 Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/pagina', fn() => view('cliente.pagina_principal'))->name('pagina_principal');
+});
+
+
+// APENAS PARA TESTE, remover depois
+Route::get('/sair', function () {
+    auth()->logout();
+    return redirect('/login');
 });
 
 
