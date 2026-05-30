@@ -121,7 +121,7 @@
                          class="nav-link {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}"
                     --}}
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="{{ route('admin.usuarios.listar') }}">
                             <i class="bi bi-people-fill me-1"></i>Usuários
                         </a>
                     </li>

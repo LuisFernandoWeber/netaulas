@@ -6,7 +6,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('usuarios.store') }}">
+    <form method="POST" action="{{ route('admin.usuarios.create') }}">
         @csrf
 
         <div>
@@ -70,7 +70,11 @@
             <x-input-error :messages="$errors->get('id_nivel_acesso')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-end mt-4 gap-4">
+            <a href="{{ route('admin.usuarios.listar') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-transparent rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-400 transition" > 
+                Cancelar 
+            </a>
+
             <x-primary-button>
                 {{ __('Criar Usuário') }}
             </x-primary-button>
