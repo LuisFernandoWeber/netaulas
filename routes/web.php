@@ -2,10 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\RegisteredUserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 /* GERADO PELO BREEZE
 Route::get('/dashboard', function () {
@@ -26,7 +24,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Perfil de acesso
+// Perfil de acesso (gerado automáticamente)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -34,9 +32,18 @@ Route::middleware('auth')->group(function () {
 });
 
 
-// Rotas de admin
+// Rotas de admin -> admin.
 Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin.')->group(function () {
+    // Pagina principal
     Route::get('/pagina', fn() => view('admin.admin_pagina'))->name('admin_pagina');
+
+    // Usuários
+    Route::get('/usuarios', [RegisteredUserController::class, 'list'])->name('usuarios.listar');
+    Route::delete('/usuarios/{id}', [RegisteredUserController::class, 'destroy'])->name('usuarios.destroy');
+    Route::get('/usuarios/criar', [RegisteredUserController::class, 'createAdmin'])->name('usuarios.create');
+    Route::post('/usuarios/criar', [RegisteredUserController::class, 'storeAdmin'])->name('usuarios.store');
+    Route::get('/admin/usuarios/{id}/editar', [RegisteredUserController::class, 'edit'])->name('usuarios.editar'); 
+    Route::put('/admin/usuarios/{id}', [RegisteredUserController::class, 'update'])->name('usuarios.update');
 });
 
 // Rotas de cliente
@@ -47,8 +54,7 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
 
 
 // TEMPORARIO - CRAIR USUÁRIOS ---- SOMENTE USUARIOS ADM PODEM CRAR E POR ENQUANTO TODOS PODEM
-Route::get('/usuarios/criar', [App\Http\Controllers\Auth\RegisteredUserController::class, 'createAdmin'])->name('usuarios.create');
-Route::post('/usuarios/criar', [App\Http\Controllers\Auth\RegisteredUserController::class, 'storeAdmin'])->name('usuarios.store');
+
 
 
 
