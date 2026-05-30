@@ -13,7 +13,7 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 */
 
-// Substitui o dashboard do Breeze
+// Substitui o dashboard do Breeze - PROVISÓRIO kk
 Route::get('/dashboard', function () {
     if (auth()->user()->isAdmin()) {
         return redirect()->route('admin.admin_pagina');
@@ -38,6 +38,14 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
 Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/pagina', fn() => view('cliente.pagina_principal'))->name('pagina_principal');
 });
+
+
+
+// TEMPORARIO - CRAIR USUÁRIOS
+Route::get('/usuarios/criar', [App\Http\Controllers\Auth\RegisteredUserController::class, 'createAdmin'])->name('usuarios.create');
+Route::post('/usuarios/criar', [App\Http\Controllers\Auth\RegisteredUserController::class, 'storeAdmin'])->name('usuarios.store');
+
+
 
 
 // APENAS PARA TESTE, remover depois
