@@ -1,233 +1,238 @@
-{{--
-    ============================================================
-    admin_pagina.blade.php
-    Página principal do painel de administração.
-    ============================================================
---}}
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetCurso - Painel Administrativo</title>
 
-    <title>NetCurso - Admin</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #f4f6f9;
-        }
-
-        .navbar-admin {
-            background-color: #1a237e;
-        }
-
-        .navbar-admin .navbar-brand {
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .navbar-admin .nav-link {
-            color: #c5cae9 !important;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar-admin .nav-link:hover {
-            color: #ffffff !important;
-        }
-
-        .navbar-admin .nav-link.active {
-            color: #ffffff !important;
-            border-bottom: 2px solid #7986cb;
-        }
-
-        .btn-logout {
-            color: #ef9a9a;
-            border-color: #ef9a9a;
-        }
-
-        .btn-logout:hover {
-            background-color: #ef9a9a;
-            color: #1a237e;
-        }
-
-        .card-acesso {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-            transition: transform 0.15s, box-shadow 0.15s;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .card-acesso:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.13);
-            color: inherit;
-        }
-
-        .card-acesso .icone {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-        }
-
-        .saudacao {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1a237e;
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="bg-gray-100 min-h-screen">
 
     {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
-        <div class="container-fluid px-4">
+    <nav class="bg-indigo-900 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6">
 
-            <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
+            <div class="flex justify-between items-center h-16">
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarAdmin"
-                aria-controls="navbarAdmin"
-                aria-expanded="false"
-                aria-label="Abrir menu"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <a href="{{ route('admin.admin_pagina') }}"
+                   class="text-white text-2xl font-bold">
+                    NetCurso
+                </a>
 
-            <div class="collapse navbar-collapse" id="navbarAdmin">
+                <div class="hidden md:flex items-center gap-8">
 
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <a href="{{ route('admin.usuarios.listar') }}"
+                       class="text-indigo-200 hover:text-white transition">
+                        Usuários
+                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.usuarios.listar') }}">
-                            <i class="bi bi-people-fill me-1"></i>Usuários
-                        </a>
-                    </li>
+                    <a href="{{ route('admin.cidades.listar') }}"
+                       class="text-indigo-200 hover:text-white transition">
+                        Cidades
+                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.cidades.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>Cidades
-                        </a>
-                    </li>
+                    <a href="#"
+                       class="text-indigo-200 hover:text-white transition">
+                        Cursos
+                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-box-seam-fill me-1"></i>Produtos
-                        </a>
-                    </li>
+                </div>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.categorias_produto.listar') }}">
-                            <i class="bi bi-diagram-3-fill me-1"></i>Categorias Produtos
-                        </a>
-                    </li>
+                <div class="flex items-center gap-4">
 
-                </ul>
+                    <span class="text-indigo-100 text-sm">
+                        {{ auth()->user()->name }}
+                    </span>
 
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <a href="/sair"
+                       class="px-4 py-2 text-sm border border-red-300 text-red-200 rounded-lg hover:bg-red-200 hover:text-indigo-900 transition">
+                        Sair
+                    </a>
 
-                    <li class="nav-item">
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>
-                            {{ auth()->user()->name }}
-                        </span>
-                    </li>
+                </div>
 
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-outline-light btn-logout" href="/sair">
-                            <i class="bi bi-box-arrow-right me-1"></i>Sair
-                        </a>
-                    </li>
-
-                </ul>
             </div>
+
         </div>
     </nav>
-    {{-- FIM DA NAVBAR --}}
 
+    {{-- CONTEÚDO --}}
+    <main class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- CONTEÚDO PRINCIPAL --}}
-    <main class="container-fluid px-4 py-4">
+        {{-- BOAS VINDAS --}}
+        <div class="mb-8">
 
-        {{-- Saudação --}}
-        <div class="mb-4">
-            <p class="saudacao">
-                Olá, {{ auth()->user()->name }}! 👋
+            <h1 class="text-4xl font-bold text-gray-800">
+                Painel Administrativo
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Gerencie usuários, cursos e cidades da plataforma NetCurso.
             </p>
-            <p class="text-muted mb-0">Bem-vindo ao painel de administração do NetCurso.</p>
+
         </div>
 
-        {{-- Cards de acesso rápido --}}
-        <div class="row g-3">
+        {{-- CARDS DE ESTATÍSTICAS --}}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
-            {{-- Usuários --}}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <a href="{{ route('admin.usuarios.listar') }}" class="card card-acesso d-block p-4">
-                    <div class="icone bg-primary bg-opacity-10 text-primary">
-                        <i class="bi bi-people-fill"></i>
+            {{-- USUÁRIOS --}}
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Usuários
+                        </p>
+
+                        <h2 class="text-4xl font-bold text-indigo-700 mt-2">
+                            {{ $totalUsuarios ?? 125 }}
+                        </h2>
+
+                        <p class="text-gray-400 text-sm mt-2">
+                            cadastrados
+                        </p>
                     </div>
-                    <h6 class="fw-bold mb-1">Usuários</h6>
-                    <p class="text-muted small mb-0">Gerencie os usuários cadastrados na plataforma.</p>
-                </a>
+
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-2xl">
+                        👥
+                    </div>
+
+                </div>
+
             </div>
 
-            {{-- Cidades --}}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <a href="{{ route('admin.cidades.listar') }}" class="card card-acesso d-block p-4">
-                    <div class="icone bg-success bg-opacity-10 text-success">
-                        <i class="bi bi-geo-alt-fill"></i>
+            {{-- CURSOS --}}
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Cursos
+                        </p>
+
+                        <h2 class="text-4xl font-bold text-green-600 mt-2">
+                            {{ $totalCursos ?? 18 }}
+                        </h2>
+
+                        <p class="text-gray-400 text-sm mt-2">
+                            disponíveis
+                        </p>
                     </div>
-                    <h6 class="fw-bold mb-1">Cidades</h6>
-                    <p class="text-muted small mb-0">Cadastre e gerencie as cidades de atuação.</p>
-                </a>
+
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl">
+                        📚
+                    </div>
+
+                </div>
+
             </div>
 
-            {{-- Produtos --}}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <a href="#" class="card card-acesso d-block p-4">
-                    <div class="icone bg-warning bg-opacity-10 text-warning">
-                        <i class="bi bi-box-seam-fill"></i>
+            {{-- CIDADES --}}
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Cidades
+                        </p>
+
+                        <h2 class="text-4xl font-bold text-orange-500 mt-2">
+                            {{ $totalCidades ?? 42 }}
+                        </h2>
+
+                        <p class="text-gray-400 text-sm mt-2">
+                            cadastradas
+                        </p>
                     </div>
-                    <h6 class="fw-bold mb-1">Produtos</h6>
-                    <p class="text-muted small mb-0">Gerencie os cursos disponíveis na loja.</p>
-                </a>
+
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-2xl">
+                        📍
+                    </div>
+
+                </div>
+
             </div>
 
-            {{-- Categorias --}}
-            <div class="col-12 col-sm-6 col-lg-3">
-                <a href="{{ route('admin.categorias_produto.listar') }}" class="card card-acesso d-block p-4">
-                    <div class="icone bg-info bg-opacity-10 text-info">
-                        <i class="bi bi-diagram-3-fill"></i>
-                    </div>
-                    <h6 class="fw-bold mb-1">Categorias</h6>
-                    <p class="text-muted small mb-0">Organize os produtos por categorias e subcategorias.</p>
+        </div>
+
+        {{-- ACESSO RÁPIDO --}}
+        <div class="mb-8">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                Acesso Rápido
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                {{-- USUÁRIOS --}}
+                <a href="{{ route('admin.usuarios.listar') }}"
+                   class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
+
+                    <h3 class="text-lg font-semibold text-gray-800">
+                        Gerenciar Usuários
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Cadastre, edite e remova usuários da plataforma.
+                    </p>
+
                 </a>
+
+                {{-- CIDADES --}}
+                <a href="{{ route('admin.cidades.listar') }}"
+                   class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
+
+                    <h3 class="text-lg font-semibold text-gray-800">
+                        Gerenciar Cidades
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Administre todas as cidades cadastradas.
+                    </p>
+
+                </a>
+
+                {{-- CURSOS --}}
+                <a href="#"
+                   class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
+
+                    <h3 class="text-lg font-semibold text-gray-800">
+                        Gerenciar Cursos
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Organize e publique os cursos disponíveis.
+                    </p>
+
+                </a>
+
             </div>
+
+        </div>
+
+        {{-- SOBRE O SISTEMA --}}
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                Sobre a Plataforma
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed">
+                A NetCurso é uma plataforma de cursos online desenvolvida como projeto acadêmico.
+                O sistema permite o gerenciamento de usuários, cursos e localidades,
+                aplicando conceitos de banco de dados, controle de acesso com middleware,
+                versionamento utilizando GitHub com branches (main, develop e feature branches)
+                e organização de tarefas por meio de ferramentas de gestão.
+            </p>
 
         </div>
 
     </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

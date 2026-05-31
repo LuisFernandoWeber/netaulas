@@ -1,6 +1,5 @@
 {{-- ============================================================
     resources/views/admin/cidades/listar.blade.php
-    Listagem de cidades — painel do administrador.
 ============================================================ --}}
 
 <!DOCTYPE html>
@@ -8,295 +7,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCurso - Cidades</title>
+    <title>NetCurso - Gerenciamento de Cidades</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-    <style>
-        body { background-color: #f4f6f9; }
-
-        /* ---- NAVBAR ---- */
-        .navbar-admin { background-color: #1a237e; }
-        .navbar-admin .navbar-brand {
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .navbar-admin .nav-link {
-            color: #c5cae9 !important;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar-admin .nav-link:hover {
-            color: #fff !important;
-        }
-
-        .navbar-admin .nav-link.active {
-            color: #fff !important;
-            border-bottom: 2px solid #7986cb;
-        }
-
-        .btn-logout {
-            color: #ef9a9a;
-            border-color: #ef9a9a;
-        }
-
-        .btn-logout:hover {
-            background-color: #ef9a9a;
-            color: #1a237e;
-        }
-
-        /* ---- TABELA ---- */
-        .card-tabela {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-        }
-
-        .table thead th {
-            background-color: #1a237e;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: none;
-        }
-
-        .table tbody tr:nth-child(even) {
-            background-color: #f0f2ff;
-        }
-
-        .table tbody tr:hover {
-            background-color: #e8eaf6;
-        }
-
-        .table tbody td {
-            font-size: 0.88rem;
-            vertical-align: middle;
-        }
-
-        .btn-acao {
-            padding: 3px 7px;
-            font-size: 0.82rem;
-        }
-
-        .badge-estado {
-            background-color: #e8eaf6;
-            color: #1a237e;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="bg-gray-100 min-h-screen">
 
     {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
-        <div class="container-fluid px-4">
+    <nav class="bg-indigo-900 shadow-md">
+        <div class="max-w-7xl mx-auto px-6">
 
-            <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
+            <div class="flex justify-between items-center h-16">
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarAdmin">
+                {{-- LOGO --}}
+                <div class="flex items-center">
+                    <a href="{{ route('admin.admin_pagina') }}"
+                       class="text-white text-2xl font-bold">
+                        NetCurso
+                    </a>
+                </div>
 
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                {{-- MENU --}}
+                <div class="hidden md:flex items-center gap-8">
 
-            <div class="collapse navbar-collapse" id="navbarAdmin">
+                    <a href="{{ route('admin.usuarios.listar') }}"
+                       class="text-indigo-200 hover:text-white transition">
+                        Usuários
+                    </a>
 
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <a href="{{ route('admin.cidades.listar') }}"
+                       class="text-white font-semibold border-b-2 border-indigo-300 pb-1">
+                        Cidades
+                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.usuarios.listar') }}">
-                            <i class="bi bi-people-fill me-1"></i>Usuários
-                        </a>
-                    </li>
+                    <a href="#"
+                       class="text-indigo-200 hover:text-white transition">
+                        Cursos
+                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('admin.cidades.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>Cidades
-                        </a>
-                    </li>
+                </div>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-box-seam-fill me-1"></i>Produtos
-                        </a>
-                    </li>
+                {{-- USUÁRIO --}}
+                <div class="flex items-center gap-4">
 
-                </ul>
+                    <span class="text-indigo-100 text-sm">
+                        {{ auth()->user()->name }}
+                    </span>
 
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <a href="/sair"
+                       class="px-4 py-2 text-sm font-medium text-red-200 border border-red-300 rounded-lg hover:bg-red-200 hover:text-indigo-900 transition">
+                        Sair
+                    </a>
 
-                    <li class="nav-item">
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}
-                        </span>
-                    </li>
+                </div>
 
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-outline-light btn-logout" href="/sair">
-                            <i class="bi bi-box-arrow-right me-1"></i>Sair
-                        </a>
-                    </li>
-
-                </ul>
             </div>
+
         </div>
     </nav>
 
     {{-- CONTEÚDO --}}
-    <main class="container-fluid px-4 py-4">
+    <main class="max-w-7xl mx-auto px-6 py-8">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="mb-0 fw-bold text-dark">
-                <i class="bi bi-geo-alt-fill me-2 text-primary"></i>Cidades
-            </h4>
+        {{-- CABEÇALHO --}}
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Gerenciamento de Cidades
+                </h1>
+
+                <p class="text-gray-500 mt-1">
+                    Gerencie as cidades disponíveis para cadastro dos alunos na plataforma.
+                </p>
+            </div>
+
             <a href="{{ route('admin.cidades.create') }}"
-               class="btn btn-primary btn-sm">
-
-                <i class="bi bi-plus-circle-fill me-1"></i>Nova Cidade
+               class="inline-flex items-center justify-center px-5 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
+                Cadastrar Cidade
             </a>
+
         </div>
 
-        {{-- SUCESSO --}}
+        {{-- ALERTA DE SUCESSO --}}
         @if(session('sucesso'))
-            <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle-fill me-1"></i>
+            <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-700 rounded-lg">
                 {{ session('sucesso') }}
-
-                <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert">
-                </button>
             </div>
         @endif
 
+        {{-- CARD --}}
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
 
-        <div class="card card-tabela">
+            {{-- HEADER DA TABELA --}}
+            <div class="px-6 py-4 border-b border-gray-200">
 
-            <div class="card-body p-0">
+                <h2 class="text-lg font-semibold text-gray-800">
+                    Lista de Cidades
+                </h2>
 
-                <div class="table-responsive">
+            </div>
 
-                    <table class="table table-hover mb-0">
+            {{-- TABELA --}}
+            <div class="overflow-x-auto">
 
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Cidade</th>
-                                <th>Estado</th>
-                                <th>Sigla</th>
-                                <th class="text-center">Ações</th>
-                            </tr>
-                        </thead>
+                <table class="w-full">
 
-                        <tbody>
+                    <thead class="bg-indigo-900 text-white">
 
-                            @forelse($cidades as $cidade)
+                        <tr>
 
-                                <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">
+                                ID
+                            </th>
 
-                                    <td class="text-muted">
-                                        {{ $cidade->id }}
-                                    </td>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">
+                                Cidade
+                            </th>
 
-                                    <td>
-                                        {{ $cidade->nome }}
-                                    </td>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">
+                                Estado
+                            </th>
 
-                                    <td>
-                                        {{ $cidade->estado->nome }}
-                                    </td>
+                            <th class="px-6 py-4 text-left text-sm font-semibold">
+                                Sigla
+                            </th>
 
-                                    <td>
-                                        <span class="badge-estado">
-                                            {{ $cidade->estado->sigla }}
-                                        </span>
-                                    </td>
+                            <th class="px-6 py-4 text-center text-sm font-semibold">
+                                Ações
+                            </th>
 
-                                    <td class="text-center">
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($cidades as $cidade)
+
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+
+                                <td class="px-6 py-4 text-gray-500">
+                                    {{ $cidade->id }}
+                                </td>
+
+                                <td class="px-6 py-4 font-medium text-gray-800">
+                                    {{ $cidade->nome }}
+                                </td>
+
+                                <td class="px-6 py-4 text-gray-700">
+                                    {{ $cidade->estado->nome }}
+                                </td>
+
+                                <td class="px-6 py-4">
+
+                                    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-sm rounded-full">
+                                        {{ $cidade->estado->sigla }}
+                                    </span>
+
+                                </td>
+
+                                <td class="px-6 py-4">
+
+                                    <div class="flex justify-center gap-2">
 
                                         {{-- EDITAR --}}
                                         <a
                                             href="{{ route('admin.cidades.editar', $cidade->id) }}"
-                                            class="btn btn-outline-primary btn-acao me-1"
+                                            class="px-3 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition"
                                             title="Editar"
                                         >
-                                            <i class="bi bi-pencil-fill"></i>
+                                            Editar
                                         </a>
-
 
                                         {{-- EXCLUIR --}}
                                         <form
                                             action="{{ route('admin.cidades.destroy', $cidade->id) }}"
                                             method="POST"
-                                            style="display:inline;"
-                                            onsubmit="return confirm('Excluir a cidade {{ addslashes($cidade->nome) }}?')"
+                                            onsubmit="return confirm('Deseja realmente excluir a cidade {{ addslashes($cidade->nome) }}?')"
                                         >
                                             @csrf
                                             @method('DELETE')
 
                                             <button
                                                 type="submit"
-                                                class="btn btn-outline-danger btn-acao"
-                                                title="Excluir"
+                                                class="px-3 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition"
                                             >
-                                                <i class="bi bi-trash-fill"></i>
+                                                Excluir
                                             </button>
+
                                         </form>
 
-                                    </td>
+                                    </div>
 
-                                </tr>
+                                </td>
 
-                            @empty
+                            </tr>
 
-                                <tr>
-                                    <td colspan="5"
-                                        class="text-center text-muted py-4">
+                        @empty
 
-                                        <i class="bi bi-inbox fs-4 d-block mb-1"></i>
-                                        Nenhuma cidade encontrada.
-                                    </td>
-                                </tr>
+                            <tr>
 
-                            @endforelse
+                                <td colspan="5" class="py-12 text-center">
 
-                        </tbody>
+                                    <div class="text-gray-400 text-lg mb-2">
+                                        Nenhuma cidade cadastrada
+                                    </div>
 
-                    </table>
+                                    <p class="text-sm text-gray-500">
+                                        Clique em "Cadastrar Cidade" para adicionar a primeira cidade.
+                                    </p>
 
-                </div>
+                                </td>
+
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
             </div>
 
             {{-- PAGINAÇÃO --}}
-            <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
 
-                <small class="text-muted">
-                    Exibindo {{ $cidades->firstItem() ?? 0 }}–{{ $cidades->lastItem() ?? 0 }}
-                    de {{ $cidades->total() }} cidades
+                <small class="text-gray-500">
+
+                    Exibindo
+                    {{ $cidades->firstItem() ?? 0 }}
+                    -
+                    {{ $cidades->lastItem() ?? 0 }}
+
+                    de
+
+                    {{ $cidades->total() }}
+
+                    cidades
+
                 </small>
 
-                {{ $cidades->withQueryString()->links('pagination::bootstrap-5') }}
+                <div>
+                    {{ $cidades->withQueryString()->links() }}
+                </div>
 
             </div>
 
         </div>
 
     </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -1,84 +1,227 @@
 <x-guest-layout>
 
-    @if(session('sucesso'))
-        <div style="background:#d1fae5; padding:10px; margin-bottom:16px; border-radius:6px;">
-            {{ session('sucesso') }}
-        </div>
-    @endif
+    <div class="max-w-4xl mx-auto">
 
-    <form method="POST" action="{{ route('admin.usuarios.create') }}">
-        @csrf
+        {{-- MENSAGEM DE SUCESSO --}}
+        @if(session('sucesso'))
+            <div class="mb-4 p-4 bg-green-100 border border-green-300 text-green-700 rounded-lg">
+                {{ session('sucesso') }}
+            </div>
+        @endif
 
-        <div>
-            <x-input-label for="name" :value="__('Nome')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+        {{-- TÍTULO --}}
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">
+                Cadastro de Usuário
+            </h1>
 
-        <div class="mt-4">
-            <x-input-label for="cpf" :value="__('CPF')" />
-            <x-text-input id="cpf" class="block mt-1 w-full" type="text" name="cpf" :value="old('cpf')" required />
-            <x-input-error :messages="$errors->get('cpf')" class="mt-2" />
-        </div>
-
-        <div class="mt-4">
-            <x-input-label for="rg" :value="__('RG')" />
-            <x-text-input id="rg" class="block mt-1 w-full" type="text" name="rg" :value="old('rg')" />
-            <x-input-error :messages="$errors->get('rg')" class="mt-2" />
+            <p class="mt-1 text-sm text-gray-500">
+                Cadastre alunos e administradores para utilização da plataforma NetCurso.
+            </p>
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="data_nascimento" :value="__('Data de Nascimento')" />
-            <x-text-input id="data_nascimento" class="block mt-1 w-full" type="date" name="data_nascimento" :value="old('data_nascimento')" required />
-            <x-input-error :messages="$errors->get('data_nascimento')" class="mt-2" />
+        {{-- CARD --}}
+        <div class="bg-white shadow-lg rounded-xl p-6">
+
+            <form method="POST" action="{{ route('admin.usuarios.create') }}">
+                @csrf
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    {{-- NOME --}}
+                    <div>
+                        <x-input-label for="name" :value="__('Nome Completo')" />
+
+                        <x-text-input
+                            id="name"
+                            class="block mt-1 w-full"
+                            type="text"
+                            name="name"
+                            :value="old('name')"
+                            required
+                            autofocus
+                        />
+
+                        <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                    </div>
+
+                    {{-- CPF --}}
+                    <div>
+                        <x-input-label for="cpf" :value="__('CPF')" />
+
+                        <x-text-input
+                            id="cpf"
+                            class="block mt-1 w-full"
+                            type="text"
+                            name="cpf"
+                            :value="old('cpf')"
+                            required
+                        />
+
+                        <x-input-error :messages="$errors->get('cpf')" class="mt-2" />
+                    </div>
+
+                    {{-- RG --}}
+                    <div>
+                        <x-input-label for="rg" :value="__('RG')" />
+
+                        <x-text-input
+                            id="rg"
+                            class="block mt-1 w-full"
+                            type="text"
+                            name="rg"
+                            :value="old('rg')"
+                        />
+
+                        <x-input-error :messages="$errors->get('rg')" class="mt-2" />
+                    </div>
+
+                    {{-- DATA NASCIMENTO --}}
+                    <div>
+                        <x-input-label for="data_nascimento" :value="__('Data de Nascimento')" />
+
+                        <x-text-input
+                            id="data_nascimento"
+                            class="block mt-1 w-full"
+                            type="date"
+                            name="data_nascimento"
+                            :value="old('data_nascimento')"
+                            required
+                        />
+
+                        <x-input-error :messages="$errors->get('data_nascimento')" class="mt-2" />
+                    </div>
+
+                    {{-- TELEFONE --}}
+                    <div>
+                        <x-input-label for="telefone" :value="__('Telefone')" />
+
+                        <x-text-input
+                            id="telefone"
+                            class="block mt-1 w-full"
+                            type="text"
+                            name="telefone"
+                            :value="old('telefone')"
+                        />
+
+                        <x-input-error :messages="$errors->get('telefone')" class="mt-2" />
+                    </div>
+
+                    {{-- NÍVEL DE ACESSO --}}
+                    <div>
+                        <x-input-label for="id_nivel_acesso" :value="__('Nível de Acesso')" />
+
+                        <select
+                            id="id_nivel_acesso"
+                            name="id_nivel_acesso"
+                            class="block mt-1 w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                        >
+                            <option value="">
+                                Selecione um nível
+                            </option>
+
+                            @foreach($niveis as $nivel)
+
+                                <option
+                                    value="{{ $nivel->id }}"
+                                    {{ old('id_nivel_acesso') == $nivel->id ? 'selected' : '' }}
+                                >
+                                    {{ $nivel->nome }}
+                                </option>
+
+                            @endforeach
+
+                        </select>
+
+                        <x-input-error :messages="$errors->get('id_nivel_acesso')" class="mt-2" />
+                    </div>
+
+                </div>
+
+                {{-- DADOS DE ACESSO --}}
+                <div class="mt-8 border-t pt-6">
+
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                        Dados de Acesso
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        {{-- EMAIL --}}
+                        <div>
+                            <x-input-label for="email" :value="__('Email')" />
+
+                            <x-text-input
+                                id="email"
+                                class="block mt-1 w-full"
+                                type="email"
+                                name="email"
+                                :value="old('email')"
+                                required
+                            />
+
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
+
+                        <div></div>
+
+                        {{-- SENHA --}}
+                        <div>
+                            <x-input-label for="password" :value="__('Senha')" />
+
+                            <x-text-input
+                                id="password"
+                                class="block mt-1 w-full"
+                                type="password"
+                                name="password"
+                                required
+                            />
+
+                            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                        </div>
+
+                        {{-- CONFIRMAR SENHA --}}
+                        <div>
+                            <x-input-label for="password_confirmation" :value="__('Confirmar Senha')" />
+
+                            <x-text-input
+                                id="password_confirmation"
+                                class="block mt-1 w-full"
+                                type="password"
+                                name="password_confirmation"
+                                required
+                            />
+
+                            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {{-- BOTÕES --}}
+                <div class="flex justify-end gap-3 mt-8">
+
+                    <a
+                        href="{{ route('admin.usuarios.listar') }}"
+                        class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold text-sm hover:bg-gray-300 transition"
+                    >
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="px-5 py-2 bg-indigo-600 text-white rounded-lg font-semibold text-sm hover:bg-indigo-700 transition"
+                    >
+                        Cadastrar Usuário
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="telefone" :value="__('Telefone')" />
-            <x-text-input id="telefone" class="block mt-1 w-full" type="text" name="telefone" :value="old('telefone')" />
-            <x-input-error :messages="$errors->get('telefone')" class="mt-2" />
-        </div>
-
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Senha')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirmar Senha')" />
-            <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required />
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="mt-4">
-            <x-input-label for="id_nivel_acesso" :value="__('Nível de Acesso')" />
-            <select id="id_nivel_acesso" name="id_nivel_acesso" class="block mt-1 w-full border-gray-300 rounded-md shadow-sm">
-                <option value="">Selecione...</option>
-                @foreach($niveis as $nivel)
-                    <option value="{{ $nivel->id }}" {{ old('id_nivel_acesso') == $nivel->id ? 'selected' : '' }}>
-                        {{ $nivel->nome }}
-                    </option>
-                @endforeach
-            </select>
-            <x-input-error :messages="$errors->get('id_nivel_acesso')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4 gap-4">
-            <a href="{{ route('admin.usuarios.listar') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-transparent rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-400 transition" > 
-                Cancelar 
-            </a>
-
-            <x-primary-button>
-                {{ __('Criar Usuário') }}
-            </x-primary-button>
-        </div>
-    </form>
+    </div>
 
 </x-guest-layout>
