@@ -92,8 +92,7 @@ class ProdutoController extends Controller
         $produto = Produto::findOrFail($id);
         $produto->delete();
 
-        return redirect()->route('admin.produtos.listar')
-                         ->with('sucesso', 'Produto removido com sucesso!');
+        return redirect()->route('admin.produtos.listar')->with('sucesso', 'Produto removido com sucesso!');
     }
 
     // =========================================================
