@@ -1,235 +1,271 @@
-{{--
-    ============================================================
-    resources/views/admin/usuarios/listar.blade.php
-    Listagem de todos os usuários — painel do administrador.
-    ============================================================
---}}
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCurso - Usuários</title>
+    <title>NetCurso - Gerenciamento de Usuários</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-    <style>
-        body { background-color: #f4f6f9; }
-
-        /* ---- NAVBAR ---- */
-        .navbar-admin { background-color: #1a237e; }
-        .navbar-admin .navbar-brand { color: #fff; font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
-        .navbar-admin .nav-link { color: #c5cae9 !important; font-weight: 500; transition: color 0.2s; }
-        .navbar-admin .nav-link:hover { color: #fff !important; }
-        .navbar-admin .nav-link.active { color: #fff !important; border-bottom: 2px solid #7986cb; }
-        .btn-logout { color: #ef9a9a; border-color: #ef9a9a; }
-        .btn-logout:hover { background-color: #ef9a9a; color: #1a237e; }
-
-        /* ---- TABELA ---- */
-        .card-tabela { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
-        .table thead th {
-            background-color: #1a237e;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: none;
-        }
-        .table tbody tr:nth-child(even) { background-color: #f0f2ff; }
-        .table tbody tr:hover { background-color: #e8eaf6; }
-        .table tbody td { font-size: 0.88rem; vertical-align: middle; }
-        .btn-acao { padding: 3px 7px; font-size: 0.82rem; }
-
-        /* Badge colorido para o nível de acesso */
-        .badge-nivel { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; }
-        .badge-admin { background-color: #1a237e; color: #fff; }
-        .badge-cliente { background-color: #e8eaf6; color: #1a237e; }
-        .badge-outros { background-color: #eeeeee; color: #555; }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+
+<body class="bg-gray-100 min-h-screen">
 
     {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
-        <div class="container-fluid px-4">
+    <nav class="bg-indigo-900 shadow-md">
+        <div class="max-w-7xl mx-auto px-6">
 
-            <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
+            <div class="flex justify-between items-center h-16">
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarAdmin" aria-controls="navbarAdmin"
-                aria-expanded="false" aria-label="Abrir menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <div>
+                    <a href="{{ route('admin.admin_pagina') }}"
+                       class="text-white text-2xl font-bold">
+                        NetCurso
+                    </a>
+                </div>
 
-            <div class="collapse navbar-collapse" id="navbarAdmin">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <div class="hidden md:flex items-center gap-8">
 
-                    {{-- "active" porque estamos na seção de Usuários --}}
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('admin.usuarios.listar') }}">
-                            <i class="bi bi-people-fill me-1"></i>Usuários
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-geo-alt-fill me-1"></i>Cidades
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-box-seam-fill me-1"></i>Produtos
-                        </a>
-                    </li>
+                    <a href="{{ route('admin.usuarios.listar') }}"
+                       class="text-white font-semibold border-b-2 border-indigo-300 pb-1">
+                        Usuários
+                    </a>
 
-                </ul>
+                    <a href="{{ route('admin.cidades.listar') }}"
+                       class="text-indigo-200 hover:text-white transition">
+                        Cidades
+                    </a>
 
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item">
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}
-                        </span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-outline-light btn-logout" href="/sair">
-                            <i class="bi bi-box-arrow-right me-1"></i>Sair
-                        </a>
-                    </li>
-                </ul>
+                    <a href="#"
+                       class="text-indigo-200 hover:text-white transition">
+                        Cursos
+                    </a>
+
+                </div>
+
+                <div class="flex items-center gap-4">
+
+                    <span class="text-indigo-100 text-sm">
+                        {{ auth()->user()->name }}
+                    </span>
+
+                    <a href="/sair"
+                       class="px-4 py-2 text-sm font-medium text-red-200 border border-red-300 rounded-lg hover:bg-red-200 hover:text-indigo-900 transition">
+                        Sair
+                    </a>
+
+                </div>
+
             </div>
+
         </div>
     </nav>
 
-
     {{-- CONTEÚDO --}}
-    <main class="container-fluid px-4 py-4">
+    <main class="max-w-7xl mx-auto px-6 py-8">
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="mb-0 fw-bold text-dark">
-                <i class="bi bi-people-fill me-2 text-primary"></i>Usuários
-            </h4>
-            <a href="{{ route('admin.usuarios.create') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-person-plus-fill me-1"></i>Novo Usuário
+        {{-- CABEÇALHO --}}
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Gerenciamento de Usuários
+                </h1>
+
+                <p class="text-gray-500 mt-1">
+                    Gerencie administradores e alunos cadastrados na plataforma NetCurso.
+                </p>
+            </div>
+
+            <a href="{{ route('admin.usuarios.create') }}"
+               class="inline-flex items-center justify-center px-5 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
+                Cadastrar Usuário
             </a>
+
         </div>
 
-        {{-- Mensagem de sucesso (ex: após excluir) --}}
+        {{-- ALERTAS --}}
         @if(session('sucesso'))
-            <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle-fill me-1"></i>{{ session('sucesso') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-700 rounded-lg">
+                {{ session('sucesso') }}
             </div>
         @endif
 
-        {{-- Mensagem de erro (ex: tentou excluir a si mesmo) --}}
         @if(session('erro'))
-            <div class="alert alert-danger alert-dismissible fade show">
-                <i class="bi bi-x-circle-fill me-1"></i>{{ session('erro') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg">
+                {{ session('erro') }}
             </div>
         @endif
 
-        <div class="card card-tabela">
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+        {{-- CARD --}}
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
 
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Nome</th>
-                                <th>CPF</th>
-                                <th>RG</th>
-                                <th>Nascimento</th>
-                                <th>Telefone</th>
-                                <th>Email</th>
-                                <th>Nível de Acesso</th>
-                                <th class="text-center">Ações</th>
-                            </tr>
-                        </thead>
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800">
+                    Lista de Usuários
+                </h2>
+            </div>
 
-                        <tbody>
-                            @forelse($usuarios as $usuario)
-                                <tr>
-                                    <td class="text-muted">{{ $usuario->id }}</td>
-                                    <td>{{ $usuario->name }}</td>
-                                    <td>{{ $usuario->cpf }}</td>
-                                    <td>{{ $usuario->rg ?? '--' }}</td>
+            <div class="overflow-x-auto">
 
-                                    {{-- Formata a data para dd/mm/aaaa --}}
-                                    <td>{{ \Carbon\Carbon::parse($usuario->data_nascimento)->format('d/m/Y') }}</td>
+                <table class="w-full">
 
-                                    <td>{{ $usuario->telefone ?? '--' }}</td>
-                                    <td>{{ $usuario->email }}</td>
+                    <thead class="bg-indigo-900 text-white">
 
-                                    {{-- Nível de acesso via relacionamento (carregado com with('nivelAcesso'))
-                                         Badge muda de cor conforme o nível --}}
-                                    <td>
-                                        @php
-                                            $nivel = $usuario->nivelAcesso?->nome ?? 'Sem nível';
-                                            $badgeClass = match($nivel) {
-                                                'Administrador' => 'badge-admin',
-                                                'Cliente'       => 'badge-cliente',
-                                                default         => 'badge-outros',
-                                            };
-                                        @endphp
-                                        <span class="badge-nivel {{ $badgeClass }}">{{ $nivel }}</span>
-                                    </td>
+                        <tr>
+                            <th class="px-4 py-4 text-left">ID</th>
+                            <th class="px-4 py-4 text-left">Nome</th>
+                            <th class="px-4 py-4 text-left">CPF</th>
+                            <th class="px-4 py-4 text-left">RG</th>
+                            <th class="px-4 py-4 text-left">Nascimento</th>
+                            <th class="px-4 py-4 text-left">Telefone</th>
+                            <th class="px-4 py-4 text-left">Email</th>
+                            <th class="px-4 py-4 text-left">Nível</th>
+                            <th class="px-4 py-4 text-center">Ações</th>
+                        </tr>
 
-                                    <td class="text-center">
+                    </thead>
 
-                                        {{-- Lápis: editar --}}
-                                        <a href="{{ route('admin.usuarios.editar', $usuario->id) }}" class="btn btn-outline-primary btn-acao me-1" title="Editar">
-                                            <i class="bi bi-pencil-fill"></i>
+                    <tbody>
+
+                        @forelse($usuarios as $usuario)
+
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+
+                                <td class="px-4 py-4 text-gray-500">
+                                    {{ $usuario->id }}
+                                </td>
+
+                                <td class="px-4 py-4 font-medium text-gray-800">
+                                    {{ $usuario->name }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    {{ $usuario->cpf }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    {{ $usuario->rg ?? '--' }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    {{ \Carbon\Carbon::parse($usuario->data_nascimento)->format('d/m/Y') }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    {{ $usuario->telefone ?? '--' }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    {{ $usuario->email }}
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    @php
+                                        $nivel = $usuario->nivelAcesso?->nome ?? 'Sem nível';
+
+                                        $corNivel = match($nivel) {
+                                            'Administrador' => 'bg-indigo-100 text-indigo-800',
+                                            'Cliente' => 'bg-green-100 text-green-800',
+                                            default => 'bg-gray-100 text-gray-700'
+                                        };
+                                    @endphp
+
+                                    <span class="px-3 py-1 rounded-full text-sm {{ $corNivel }}">
+                                        {{ $nivel }}
+                                    </span>
+
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    <div class="flex justify-center gap-2">
+
+                                        {{-- EDITAR --}}
+                                        <a
+                                            href="{{ route('admin.usuarios.editar', $usuario->id) }}"
+                                            class="px-3 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition"
+                                        >
+                                            Editar
                                         </a>
 
-                                        {{-- Lixeira: excluir com confirmação --}}
+                                        {{-- EXCLUIR --}}
                                         <form
                                             action="{{ route('admin.usuarios.destroy', $usuario->id) }}"
                                             method="POST"
-                                            style="display:inline;"
-                                            onsubmit="return confirm('Excluir o usuário {{ addslashes($usuario->name) }}?')"
+                                            onsubmit="return confirm('Deseja realmente excluir o usuário {{ addslashes($usuario->name) }}?')"
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-outline-danger btn-acao" title="Excluir">
-                                                <i class="bi bi-trash-fill"></i>
+
+                                            <button
+                                                type="submit"
+                                                class="px-3 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition"
+                                            >
+                                                Excluir
                                             </button>
+
                                         </form>
 
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="9" class="text-center text-muted py-4">
-                                        <i class="bi bi-inbox fs-4 d-block mb-1"></i>
-                                        Nenhum usuário encontrado.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
+                                    </div>
 
-                    </table>
-                </div>
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td colspan="9" class="py-12 text-center">
+
+                                    <div class="text-gray-400 text-lg mb-2">
+                                        Nenhum usuário cadastrado
+                                    </div>
+
+                                    <p class="text-sm text-gray-500">
+                                        Clique em "Cadastrar Usuário" para adicionar o primeiro usuário.
+                                    </p>
+
+                                </td>
+
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
             </div>
 
-            {{-- Rodapé: contagem + paginação --}}
-            <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
-                <small class="text-muted">
-                    Exibindo {{ $usuarios->firstItem() ?? 0 }}–{{ $usuarios->lastItem() ?? 0 }}
-                    de {{ $usuarios->total() }} usuários
+            {{-- PAGINAÇÃO --}}
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <small class="text-gray-500">
+
+                    Exibindo
+                    {{ $usuarios->firstItem() ?? 0 }}
+                    -
+                    {{ $usuarios->lastItem() ?? 0 }}
+
+                    de
+
+                    {{ $usuarios->total() }}
+
+                    usuários
+
                 </small>
-                {{-- Paginação Bootstrap gerada automaticamente pelo Laravel --}}
-                {{ $usuarios->withQueryString()->links('pagination::bootstrap-5') }}
+
+                <div>
+                    {{ $usuarios->withQueryString()->links() }}
+                </div>
+
             </div>
+
         </div>
 
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
