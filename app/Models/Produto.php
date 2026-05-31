@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
+
+
+class Produto extends Model
+{
+    use SoftDeletes;
+
+    protected $table = 'produtos';
+    protected $fillable = [
+        'nome',
+        'descricao',
+        'quantidade',
+        'slug',
+        'valor',
+        'id_categoria'
+    ];
+
+    // Gerar o Slug
+    public function setNomeAttribute(string $value): void{
+        $this->attributes['nome'] = $value;
+
+        if (empty($this->attributes['slug'])) {
+            $this->attributes['slug'] = self::gerarSlugUnico($value);
+        }
+    }
+
+    public static function gerarSlugUnico(string $nome, ?int $ignorarId = null): string{
+        $slug = Str::slug($nome);
+        $slugBase = $slug;
+        $contador = 1;
+
+        while (static::where('slug', $slug)->when($ignorarId, fn($q) => $q->where('id', '!=', $ignorarId))->exists()) {
+            $slug = "{$slugBase}-{$contador}";
+            $contador++;
+        }
+
+        return $slug;
+    }
+
+
+    //Many-to-One
+    public function categoria(): BelongsTo{
+        return $this->belongsTo(CategoriaProduto::class, 'id_categoria');
+    }
+}
