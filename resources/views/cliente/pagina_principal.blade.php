@@ -15,12 +15,10 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex justify-between items-center h-16">
 
-                {{-- LOGO --}}
                 <a href="{{ route('home') }}" class="text-2xl font-bold text-indigo-700">
                     NetCurso
                 </a>
 
-                {{-- MENU ESQUERDO --}}
                 <div class="hidden md:flex items-center gap-8">
 
                     <a href="{{ route('home') }}" class="text-gray-700 hover:text-indigo-600 font-medium">
@@ -157,12 +155,12 @@
                                             Cursos
                                         </p>
 
-                                        <a href="#"
+                                        <a href="{{ route('admin.produtos.listar') }}"
                                            class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
                                             Listar Cursos
                                         </a>
 
-                                        <a href="#"
+                                        <a href="{{ route('admin.produtos.create') }}"
                                            class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
                                             Criar Curso
                                         </a>
@@ -295,7 +293,7 @@
                 Cursos em Destaque
             </h2>
 
-            <a href="#" class="text-indigo-700 font-semibold hover:text-indigo-900">
+            <a href="{{ route('cliente.produtos.listar') }}" class="text-indigo-700 font-semibold hover:text-indigo-900">
                 Ver todos
             </a>
 
@@ -303,153 +301,61 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-            {{-- CARD 1 --}}
-            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+            @forelse($produtos as $produto)
 
-                <div class="h-40 bg-indigo-100 flex items-center justify-center text-indigo-700 text-4xl font-bold">
-                    Laravel
-                </div>
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
 
-                <div class="p-5">
 
-                    <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
-                        Programação
-                    </span>
+                    @if($fotoPrincipal)
+                        <img
+                            src="{{ asset('storage/' . $fotoPrincipal->nome_arquivo) }}"
+                            alt="{{ $produto->nome }}"
+                            class="w-full h-40 object-cover"
+                        >
+                    @else
+                        <div class="h-40 bg-indigo-100 flex items-center justify-center text-indigo-700 text-3xl font-bold text-center px-4">
+                            {{ \Illuminate\Support\Str::limit($produto->nome, 12) }}
+                        </div>
+                    @endif
 
-                    <h3 class="font-bold text-lg mt-4">
-                        Laravel Completo
-                    </h3>
+                    <div class="p-5">
 
-                    <p class="text-gray-500 text-sm mt-2">
-                        Aprenda Laravel do básico ao avançado.
-                    </p>
-
-                    <div class="flex justify-between items-center mt-6">
-
-                        <span class="font-bold text-lg">
-                            R$ 99,90
+                        <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
+                            {{ $produto->categoria->nome ?? 'Sem categoria' }}
                         </span>
 
-                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                            Ver Curso
-                        </button>
+                        <h3 class="font-bold text-lg mt-4">
+                            {{ $produto->nome }}
+                        </h3>
+
+                        <p class="text-gray-500 text-sm mt-2">
+                            {{ \Illuminate\Support\Str::limit($produto->descricao, 80) }}
+                        </p>
+
+                        <div class="flex justify-between items-center mt-6">
+
+                            <span class="font-bold text-lg">
+                                R$ {{ number_format($produto->valor, 2, ',', '.') }}
+                            </span>
+
+                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}"
+                               class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                                Ver Curso
+                            </a>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+            @empty
 
-            {{-- CARD 2 --}}
-            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-
-                <div class="h-40 bg-green-100 flex items-center justify-center text-green-700 text-4xl font-bold">
-                    PHP
+                <div class="col-span-4 bg-white rounded-xl p-6 text-center text-gray-500">
+                    Nenhum curso cadastrado.
                 </div>
 
-                <div class="p-5">
-
-                    <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
-                        Programação
-                    </span>
-
-                    <h3 class="font-bold text-lg mt-4">
-                        PHP para Iniciantes
-                    </h3>
-
-                    <p class="text-gray-500 text-sm mt-2">
-                        Aprenda PHP de forma prática.
-                    </p>
-
-                    <div class="flex justify-between items-center mt-6">
-
-                        <span class="font-bold text-lg">
-                            R$ 79,90
-                        </span>
-
-                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                            Ver Curso
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            {{-- CARD 3 --}}
-            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-
-                <div class="h-40 bg-orange-100 flex items-center justify-center text-orange-600 text-4xl font-bold">
-                    Java
-                </div>
-
-                <div class="p-5">
-
-                    <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
-                        Programação
-                    </span>
-
-                    <h3 class="font-bold text-lg mt-4">
-                        Java Completo
-                    </h3>
-
-                    <p class="text-gray-500 text-sm mt-2">
-                        Domine orientação a objetos com Java.
-                    </p>
-
-                    <div class="flex justify-between items-center mt-6">
-
-                        <span class="font-bold text-lg">
-                            R$ 89,90
-                        </span>
-
-                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                            Ver Curso
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            {{-- CARD 4 --}}
-            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
-
-                <div class="h-40 bg-teal-100 flex items-center justify-center text-teal-700 text-4xl font-bold">
-                    SQL
-                </div>
-
-                <div class="p-5">
-
-                    <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
-                        Banco de Dados
-                    </span>
-
-                    <h3 class="font-bold text-lg mt-4">
-                        SQL do Zero ao Avançado
-                    </h3>
-
-                    <p class="text-gray-500 text-sm mt-2">
-                        Aprenda consultas e modelagem de dados.
-                    </p>
-
-                    <div class="flex justify-between items-center mt-6">
-
-                        <span class="font-bold text-lg">
-                            R$ 69,90
-                        </span>
-
-                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                            Ver Curso
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
+            @endforelse
 
         </div>
 

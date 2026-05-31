@@ -8,12 +8,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
-
 class Produto extends Model
 {
     use SoftDeletes;
 
     protected $table = 'produtos';
+
     protected $fillable = [
         'nome',
         'descricao',
@@ -23,8 +23,8 @@ class Produto extends Model
         'id_categoria'
     ];
 
-    // Gerar o Slug
-    public function setNomeAttribute(string $value): void{
+    public function setNomeAttribute(string $value): void
+    {
         $this->attributes['nome'] = $value;
 
         if (empty($this->attributes['slug'])) {
@@ -32,12 +32,17 @@ class Produto extends Model
         }
     }
 
-    public static function gerarSlugUnico(string $nome, ?int $ignorarId = null): string{
+    public static function gerarSlugUnico(string $nome, ?int $ignorarId = null): string
+    {
         $slug = Str::slug($nome);
         $slugBase = $slug;
         $contador = 1;
 
-        while (static::where('slug', $slug)->when($ignorarId, fn($q) => $q->where('id', '!=', $ignorarId))->exists()) {
+        while (
+            static::where('slug', $slug)
+                ->when($ignorarId, fn($q) => $q->where('id', '!=', $ignorarId))
+                ->exists()
+        ) {
             $slug = "{$slugBase}-{$contador}";
             $contador++;
         }
@@ -45,9 +50,13 @@ class Produto extends Model
         return $slug;
     }
 
-
-    //Many-to-One
-    public function categoria(): BelongsTo{
+    public function categoria(): BelongsTo
+    {
         return $this->belongsTo(CategoriaProduto::class, 'id_categoria');
+    }
+
+    public function fotos(): HasMany
+    {
+        return $this->hasMany(FotoProduto::class, 'id_produto');
     }
 }

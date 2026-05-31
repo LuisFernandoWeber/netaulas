@@ -7,6 +7,7 @@ use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\HomeController;
 
 Route::get('/dashboard', function () {
     if (auth()->user()->isAdmin()) {
@@ -17,9 +18,7 @@ Route::get('/dashboard', function () {
 
 
 // Rota padrão
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Perfil de acesso (gerado automáticamente)
 Route::middleware('auth')->group(function () {
@@ -70,7 +69,7 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
 // Rotas de cliente
 Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.')->group(function () {
     // Pagina principal
-    Route::get('/pagina', fn() => view('cliente.pagina_principal'))->name('pagina_principal');
+    Route::get('/pagina', [HomeController::class, 'index'])->name('pagina_principal');
 
     // Enderecos
     Route::get('/enderecos', [EnderecoController::class, 'list'])->name('enderecos.listar');
