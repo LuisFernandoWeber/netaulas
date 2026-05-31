@@ -213,11 +213,13 @@
 
                                 {{-- Overlay com botão de carrinho --}}
                                 <div class="overlay-carrinho">
-                                    {{-- Por enquanto apenas visual, método será implementado futuramente --}}
-                                    <button class="btn-add-carrinho" onclick="event.preventDefault()">
-                                        <i class="bi bi-cart-plus-fill"></i>
-                                        Adicionar
-                                    </button>
+                                    <form action="{{ route('cliente.carrinho.adicionar', $produto->id) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn-add-carrinho">
+                                            <i class="bi bi-cart-plus-fill"></i>
+                                            Adicionar
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
 

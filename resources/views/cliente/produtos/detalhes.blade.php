@@ -226,10 +226,12 @@
                         <i class="bi bi-lightning-charge-fill me-2"></i>Comprar Agora
                     </button>
 
-                    {{-- Botão adicionar ao carrinho - método a ser implementado --}}
-                    <button class="btn-carrinho-outline" onclick="alert('Funcionalidade em breve!')">
-                        <i class="bi bi-cart-plus-fill me-2"></i>Adicionar ao Carrinho
-                    </button>
+                    <form action="{{ route('cliente.carrinho.adicionar', $produto->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn-carrinho-outline">
+                            <i class="bi bi-cart-plus-fill me-2"></i>Adicionar ao Carrinho
+                        </button>
+                    </form>
 
                     <hr class="my-3">
 

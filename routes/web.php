@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CarrinhoController;
 use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
@@ -90,6 +91,17 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     // Produtos - LISTAR
     Route::get('/produtos', [ProdutoController::class, 'listCliente'])->name('produtos.listar');
     Route::get('/produtos/{slug}', [ProdutoController::class, 'showCliente'])->name('produtos.detalhes');
+
+
+    // Carrinho
+    Route::get('/carrinho', [CarrinhoController::class, 'index'])->name('carrinho.index');
+    Route::post('/carrinho/{id}', [CarrinhoController::class, 'adicionar'])->name('carrinho.adicionar');
+    Route::patch('/carrinho/{id}', [CarrinhoController::class, 'atualizar'])->name('carrinho.atualizar');
+    Route::delete('/carrinho/{id}', [CarrinhoController::class, 'remover'])->name('carrinho.remover');
+    Route::delete('/carrinho', [CarrinhoController::class, 'limpar'])->name('carrinho.limpar');
+
+
+
 
 });
 
