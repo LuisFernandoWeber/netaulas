@@ -128,7 +128,7 @@
 
                     {{-- Link: Cidades --}}
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="{{ route('admin.cidades.listar') }}">
                             <i class="bi bi-geo-alt-fill me-1"></i>Cidades
                         </a>
                     </li>

@@ -86,6 +86,17 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+        <div class="mt-4"> 
+            <x-input-label for="password" :value="__('Nova Senha')" /> 
+            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" placeholder="Digite apenas se quiser alterar a senha"/> 
+            <x-input-error :messages="$errors->get('password')" class="mt-2" /> 
+        </div> 
+        <div class="mt-4"> 
+            <x-input-label for="password_confirmation" :value="__('Confirmar Nova Senha')" /> 
+            <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" placeholder="Digite apenas se quiser alterar a senha" /> 
+            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" /> 
+        </div>
+
         <div class="mt-4">
             <x-input-label for="id_nivel_acesso" :value="__('Nível de Acesso')" />
 
