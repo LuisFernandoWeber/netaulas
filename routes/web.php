@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
+use App\Http\Controllers\FotosProdutoController;
 use App\Http\Controllers\ProdutoController;
 
 Route::get('/dashboard', function () {
@@ -65,6 +66,11 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::get('/produtos/{id}/editar', [ProdutoController::class, 'edit'])->name('produtos.editar');
     Route::put('/produtos/{id}', [ProdutoController::class, 'update'])->name('produtos.update');
     Route::delete('/produtos/{id}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
+
+    // Excluir foto individual (dentro da tela de editar produto)
+    Route::delete('/produtos/{idProduto}/fotos/{idFoto}', [ProdutoController::class, 'destroyFoto'])->name('produtos.fotos.destroy');
+
+
 });
 
 // Rotas de cliente
@@ -91,7 +97,7 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
 
 // APENAS PARA TESTE, remover depois porque logout é uma funcão e não uma rota e tava com preguisa de adicionar um botão em todas as views
 Route::get('/sair', function () {
-    auth()->logout();
+    auth()->logout();   
     return redirect('/login');
 });
 
