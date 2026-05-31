@@ -1,12 +1,7 @@
 {{--
     ============================================================
     admin_pagina.blade.php
-    Página principal do painel de administração GERADA PELA IA.
-
-    Esta view usa Bootstrap 5 via CDN (não precisa instalar nada).
-    Futuramente, a navbar pode ser movida para um arquivo de layout
-    separado (ex: layouts/admin.blade.php) para ser reutilizada
-    em todas as páginas de admin sem repetir código.
+    Página principal do painel de administração.
     ============================================================
 --}}
 
@@ -18,30 +13,18 @@
 
     <title>NetCurso - Admin</title>
 
-    {{-- Bootstrap 5 via CDN (estilo) --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    {{-- Bootstrap Icons via CDN (ícones usados na navbar) --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        /* Fundo levemente cinza para o corpo da página */
         body {
             background-color: #f4f6f9;
         }
 
-        /* Cor de fundo da navbar: azul-marinho escuro */
         .navbar-admin {
             background-color: #1a237e;
         }
 
-        /* Nome do projeto (NetCurso) na navbar */
         .navbar-admin .navbar-brand {
             color: #ffffff;
             font-weight: 700;
@@ -49,25 +32,21 @@
             letter-spacing: 1px;
         }
 
-        /* Cor padrão dos links da navbar */
         .navbar-admin .nav-link {
-            color: #c5cae9 !important; /* azul claro */
+            color: #c5cae9 !important;
             font-weight: 500;
             transition: color 0.2s;
         }
 
-        /* Cor dos links ao passar o mouse por cima */
         .navbar-admin .nav-link:hover {
             color: #ffffff !important;
         }
 
-        /* Destaque visual no link da página atual */
         .navbar-admin .nav-link.active {
             color: #ffffff !important;
             border-bottom: 2px solid #7986cb;
         }
 
-        /* Botão de sair com cor avermelhada discreta */
         .btn-logout {
             color: #ef9a9a;
             border-color: #ef9a9a;
@@ -77,26 +56,51 @@
             background-color: #ef9a9a;
             color: #1a237e;
         }
+
+        .card-acesso {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.15s, box-shadow 0.15s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-acesso:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.13);
+            color: inherit;
+        }
+
+        .card-acesso .icone {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .saudacao {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a237e;
+        }
     </style>
 </head>
 
 <body>
 
-    {{-- ======================================================
-        NAVBAR (barra de navegação superior)
-        sticky-top = fica fixo no topo mesmo ao rolar a página
-        navbar-expand-lg = em telas grandes fica horizontal;
-                           em telas pequenas vira um menu hambúrguer
-    ====================================================== --}}
+    {{-- NAVBAR --}}
     <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
         <div class="container-fluid px-4">
 
-            {{-- BRAND: clicando no nome sempre volta para a página inicial do admin --}}
             <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
                 <i class="bi bi-play-circle-fill me-2"></i>NetCurso
             </a>
 
-            {{-- Botão hambúrguer: aparece somente em telas pequenas (mobile/tablet) --}}
             <button
                 class="navbar-toggler"
                 type="button"
@@ -109,43 +113,38 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            {{-- MENU COLAPSÁVEL: some em mobile e abre com o botão hambúrguer --}}
             <div class="collapse navbar-collapse" id="navbarAdmin">
 
-                {{-- Links principais (lado esquerdo da navbar) --}}
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                    {{-- Link: Usuários
-                         Quando criar a rota, troque href="#" por href="{{ route('admin.usuarios.index') }}"
-                         Para marcar como ativo automaticamente:
-                         class="nav-link {{ request()->routeIs('admin.usuarios*') ? 'active' : '' }}"
-                    --}}
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.usuarios.listar') }}">
                             <i class="bi bi-people-fill me-1"></i>Usuários
                         </a>
                     </li>
 
-                    {{-- Link: Cidades --}}
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.cidades.listar') }}">
                             <i class="bi bi-geo-alt-fill me-1"></i>Cidades
                         </a>
                     </li>
 
-                    {{-- Link: Produtos --}}
                     <li class="nav-item">
                         <a class="nav-link" href="#">
                             <i class="bi bi-box-seam-fill me-1"></i>Produtos
                         </a>
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.categorias_produto.listar') }}">
+                            <i class="bi bi-diagram-3-fill me-1"></i>Categorias Produtos
+                        </a>
+                    </li>
+
                 </ul>
 
-                {{-- Lado direito: nome do admin logado + botão sair --}}
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
 
-                    {{-- Exibe o nome do usuário autenticado no momento --}}
                     <li class="nav-item">
                         <span class="nav-link text-white">
                             <i class="bi bi-person-circle me-1"></i>
@@ -153,8 +152,6 @@
                         </span>
                     </li>
 
-                    {{-- Botão sair: aponta para a rota temporária /sair do web.php
-                         Depois você pode trocar por um form POST para route('logout') --}}
                     <li class="nav-item">
                         <a class="btn btn-sm btn-outline-light btn-logout" href="/sair">
                             <i class="bi bi-box-arrow-right me-1"></i>Sair
@@ -168,19 +165,68 @@
     {{-- FIM DA NAVBAR --}}
 
 
-    {{-- ======================================================
-        CONTEÚDO PRINCIPAL
-        Tudo que for específico de cada página entra aqui.
-        Por enquanto deixado vazio conforme solicitado.
-    ====================================================== --}}
+    {{-- CONTEÚDO PRINCIPAL --}}
     <main class="container-fluid px-4 py-4">
 
-        {{-- conteúdo futuro aqui --}}
+        {{-- Saudação --}}
+        <div class="mb-4">
+            <p class="saudacao">
+                Olá, {{ auth()->user()->name }}! 👋
+            </p>
+            <p class="text-muted mb-0">Bem-vindo ao painel de administração do NetCurso.</p>
+        </div>
+
+        {{-- Cards de acesso rápido --}}
+        <div class="row g-3">
+
+            {{-- Usuários --}}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="{{ route('admin.usuarios.listar') }}" class="card card-acesso d-block p-4">
+                    <div class="icone bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Usuários</h6>
+                    <p class="text-muted small mb-0">Gerencie os usuários cadastrados na plataforma.</p>
+                </a>
+            </div>
+
+            {{-- Cidades --}}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="{{ route('admin.cidades.listar') }}" class="card card-acesso d-block p-4">
+                    <div class="icone bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Cidades</h6>
+                    <p class="text-muted small mb-0">Cadastre e gerencie as cidades de atuação.</p>
+                </a>
+            </div>
+
+            {{-- Produtos --}}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="#" class="card card-acesso d-block p-4">
+                    <div class="icone bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-box-seam-fill"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Produtos</h6>
+                    <p class="text-muted small mb-0">Gerencie os cursos disponíveis na loja.</p>
+                </a>
+            </div>
+
+            {{-- Categorias --}}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a href="{{ route('admin.categorias_produto.listar') }}" class="card card-acesso d-block p-4">
+                    <div class="icone bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Categorias</h6>
+                    <p class="text-muted small mb-0">Organize os produtos por categorias e subcategorias.</p>
+                </a>
+            </div>
+
+        </div>
 
     </main>
 
-
-    {{-- Bootstrap 5 JS: necessário para o menu hambúrguer funcionar --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
