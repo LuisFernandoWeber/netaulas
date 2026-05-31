@@ -238,10 +238,10 @@
                             <span class="text-primary fs-5">R$ {{ number_format($total, 2, ',', '.') }}</span>
                         </div>
 
-                        {{-- Botão finalizar — conectar ao checkout futuramente --}}
-                        <button class="btn-finalizar" onclick="alert('Funcionalidade de checkout em breve!')">
+                        {{-- Botão finalizar --}}
+                        <a href="{{ route('cliente.vendas.checkout') }}" class="btn-finalizar text-decoration-none text-center">
                             <i class="bi bi-lock-fill me-2"></i>Finalizar Compra
-                        </button>
+                        </a>
 
                         <a href="{{ route('cliente.produtos.listar') }}"
                            class="btn btn-outline-secondary w-100 mt-2">

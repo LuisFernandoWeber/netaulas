@@ -9,6 +9,7 @@ use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\FotosProdutoController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\VendaController;
 
 Route::get('/dashboard', function () {
     if (auth()->user()->isAdmin()) {
@@ -100,9 +101,15 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     Route::delete('/carrinho/{id}', [CarrinhoController::class, 'remover'])->name('carrinho.remover');
     Route::delete('/carrinho', [CarrinhoController::class, 'limpar'])->name('carrinho.limpar');
 
+    // Vendas
+    Route::get('/checkout', [VendaController::class, 'checkout'])->name('vendas.checkout');
+    Route::post('/checkout', [VendaController::class, 'finalizar'])->name('vendas.finalizar');
+    Route::get('/vendas/{id}/sucesso', [VendaController::class, 'sucesso'])->name('vendas.sucesso');
 
 
-
+    // Minhas compras
+    Route::get('/minhas-compras', [VendaController::class, 'minhasCompras'])->name('vendas.minhas_compras');
+    Route::get('/minhas-compras/{id}', [VendaController::class, 'detalheCompra'])->name('vendas.detalhe_compra');
 });
 
 
