@@ -50,4 +50,10 @@ class Produto extends Model
     public function categoria(): BelongsTo{
         return $this->belongsTo(CategoriaProduto::class, 'id_categoria');
     }
+
+    // One-to-Many
+    public function fotos(): HasMany
+    {
+        return $this->hasMany(FotoProduto::class, 'id_produto');
+    }
 }
