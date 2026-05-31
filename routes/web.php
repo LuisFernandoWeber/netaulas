@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CidadeController;
+use App\Http\Controllers\EnderecoController;
+
 
 
 /* GERADO PELO BREEZE
@@ -54,11 +56,24 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::get('/cidades/{id}/editar', [CidadeController::class, 'edit'])->name('cidades.editar');
     Route::put('/cidades/{id}', [CidadeController::class, 'update'])->name('cidades.update');
 
+
 });
 
 // Rotas de cliente
 Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.')->group(function () {
+    // Pagina principal
     Route::get('/pagina', fn() => view('cliente.pagina_principal'))->name('pagina_principal');
+
+    // Enderecos
+    Route::get('/enderecos', [EnderecoController::class, 'list'])->name('enderecos.listar');
+    Route::delete('/enderecos/{id}', [EnderecoController::class, 'destroy'])->name('enderecos.destroy');
+    Route::get('/enderecos/criar', [EnderecoController::class, 'create'])->name('enderecos.create');
+    Route::post('/enderecos/criar', [EnderecoController::class, 'store'])->name('enderecos.store');
+    Route::get('/enderecos/{id}/editar', [EnderecoController::class, 'edit'])->name('enderecos.editar');
+    Route::put('/enderecos/{id}', [EnderecoController::class, 'update'])->name('enderecos.update');
+    Route::get('/buscar-cidades/{estado}', [EnderecoController::class, 'buscarCidades'])->name('enderecos.buscar_cidades');
+
+
 });
 
 
