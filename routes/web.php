@@ -6,15 +6,8 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
+use App\Http\Controllers\ProdutoController;
 
-
-
-/* GERADO PELO BREEZE
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-*/
-// Substitui o dashboard do Breeze
 Route::get('/dashboard', function () {
     if (auth()->user()->isAdmin()) {
         return redirect()->route('admin.admin_pagina');
@@ -65,7 +58,13 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::put('/categorias-produto/{categoriaProduto}', [CategoriaProdutoController::class, 'update'])->name('categorias_produto.update');
     Route::delete('/categorias-produto/{categoriaProduto}', [CategoriaProdutoController::class, 'destroy'])->name('categorias_produto.destroy');
 
-
+    // Produtos
+    Route::get('/produtos', [ProdutoController::class, 'list'])->name('produtos.listar');
+    Route::get('/produtos/criar', [ProdutoController::class, 'create'])->name('produtos.create');
+    Route::post('/produtos', [ProdutoController::class, 'store'])->name('produtos.store');
+    Route::get('/produtos/{id}/editar', [ProdutoController::class, 'edit'])->name('produtos.editar');
+    Route::put('/produtos/{id}', [ProdutoController::class, 'update'])->name('produtos.update');
+    Route::delete('/produtos/{id}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
 });
 
 // Rotas de cliente
@@ -82,14 +81,11 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     Route::put('/enderecos/{id}', [EnderecoController::class, 'update'])->name('enderecos.update');
     Route::get('/buscar-cidades/{estado}', [EnderecoController::class, 'buscarCidades'])->name('enderecos.buscar_cidades');
 
+    // Produtos - LISTAR
+    Route::get('/produtos', [ProdutoController::class, 'listCliente'])->name('produtos.listar');
+    Route::get('/produtos/{slug}', [ProdutoController::class, 'showCliente'])->name('produtos.detalhes');
 
 });
-
-
-
-// TEMPORARIO - CRAIR USUÁRIOS ---- SOMENTE USUARIOS ADM PODEM CRAR E POR ENQUANTO TODOS PODEM
-
-
 
 
 
