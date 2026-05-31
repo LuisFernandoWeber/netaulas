@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CidadeController;
 
 
 /* GERADO PELO BREEZE
@@ -44,6 +45,15 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::post('/usuarios/criar', [RegisteredUserController::class, 'storeAdmin'])->name('usuarios.store');
     Route::get('/admin/usuarios/{id}/editar', [RegisteredUserController::class, 'edit'])->name('usuarios.editar'); 
     Route::put('/admin/usuarios/{id}', [RegisteredUserController::class, 'update'])->name('usuarios.update');
+
+    // Cidades
+    Route::get('/cidades', [CidadeController::class, 'list'])->name('cidades.listar');
+    Route::delete('/cidades/{id}', [CidadeController::class, 'destroy'])->name('cidades.destroy');
+    Route::get('/cidades/criar', [CidadeController::class, 'create'])->name('cidades.create');
+    Route::post('/cidades/criar', [CidadeController::class, 'store'])->name('cidades.store');
+    Route::get('/cidades/{id}/editar', [CidadeController::class, 'edit'])->name('cidades.editar');
+    Route::put('/cidades/{id}', [CidadeController::class, 'update'])->name('cidades.update');
+
 });
 
 // Rotas de cliente

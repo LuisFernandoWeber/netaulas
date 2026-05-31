@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
     {
 
         $this->call(NivelAcessoSeeder::class);
+        $this->call(UsuarioAdminSeeder::class);
+        $this->call(EstadoSeeder::class);
+
 
         // User::factory(10)->create();
 

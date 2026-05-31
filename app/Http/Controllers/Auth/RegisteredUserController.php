@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use \App\Models\NivelAcesso;
+use App\Models\NivelAcesso;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -111,7 +111,7 @@ class RegisteredUserController extends Controller
     public function edit(int $id): View{
         $usuario = User::findOrFail($id);
         $niveis = NivelAcesso::all();
-        
+
         return view('admin.usuarios.editar', compact('usuario', 'niveis'));
     }
     public function update(Request $request, int $id): RedirectResponse{
@@ -124,10 +124,11 @@ class RegisteredUserController extends Controller
             'data_nascimento' => ['required', 'date'], 
             'telefone' => ['nullable', 'string', 'max:15'], 
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $usuario->id], 
+            'password' => ['nullable', 'confirmed', 'min:8'],
             'id_nivel_acesso' => ['required', 'exists:niveis_acesso,id'], 
         ]); 
         
-        $usuario->update([ 
+        $dados = [ 
             'name' => $request->name, 
             'cpf' => $request->cpf, 
             'rg' => $request->rg, 
@@ -135,7 +136,12 @@ class RegisteredUserController extends Controller
             'telefone' => $request->telefone, 
             'email' => $request->email, 
             'id_nivel_acesso' => $request->id_nivel_acesso, 
-        ]); 
+        ]; 
+        if ($request->filled('password')){ 
+            $dados['password'] = Hash::make($request->password); 
+        } 
+
+        $usuario->update($dados);
         
         return redirect()->route('admin.usuarios.listar')->with('sucesso', 'Usuário atualizado com sucesso!');
     }

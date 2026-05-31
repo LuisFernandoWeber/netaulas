@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -31,9 +32,8 @@ class User extends Authenticatable
     ];
 
     
-    // Funções para niveis de acesso
-    public function nivelAcesso()
-    {
+    // One-to-Many
+    public function nivelAcesso(): BelongsTo{
         return $this->belongsTo(NivelAcesso::class, 'id_nivel_acesso');
     }
 
