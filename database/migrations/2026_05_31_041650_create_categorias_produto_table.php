@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nome', 100);
             $table->foreignId('id_categoria_pai')->nullable()->constrained('categorias_produto')->onDelete('cascade');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
