@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
+use App\Http\Controllers\CategoriaProdutoController;
 
 
 
@@ -55,6 +56,14 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::post('/cidades/criar', [CidadeController::class, 'store'])->name('cidades.store');
     Route::get('/cidades/{id}/editar', [CidadeController::class, 'edit'])->name('cidades.editar');
     Route::put('/cidades/{id}', [CidadeController::class, 'update'])->name('cidades.update');
+
+    //Categorais produtos
+    Route::get('/categorias-produto', [CategoriaProdutoController::class, 'list'])->name('categorias_produto.listar');
+    Route::get('/categorias-produto/criar', [CategoriaProdutoController::class, 'create'])->name('categorias_produto.create');
+    Route::post('/categorias-produto', [CategoriaProdutoController::class, 'store'])->name('categorias_produto.store');
+    Route::get('/categorias-produto/{categoriaProduto}/editar', [CategoriaProdutoController::class, 'edit'])->name('categorias_produto.edit');
+    Route::put('/categorias-produto/{categoriaProduto}', [CategoriaProdutoController::class, 'update'])->name('categorias_produto.update');
+    Route::delete('/categorias-produto/{categoriaProduto}', [CategoriaProdutoController::class, 'destroy'])->name('categorias_produto.destroy');
 
 
 });
