@@ -1,235 +1,392 @@
-{{--
-    ============================================================
-    cliente_pagina.blade.php
-    Página principal do painel do cliente.
-    ============================================================
---}}
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetCurso - Aprenda sem sair de casa</title>
 
-    <title>NetCurso - Cliente</title>
-
-    {{-- Bootstrap 5 --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    {{-- Bootstrap Icons --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        rel="stylesheet"
-    >
-
-    <style>
-
-        body {
-            background-color: #f4f6f9;
-        }
-
-        /* ======================================================
-           NAVBAR CLIENTE
-        ====================================================== */
-
-        .navbar-cliente {
-            background-color: #1a237e;
-        }
-
-        .navbar-cliente .navbar-brand {
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .navbar-cliente .nav-link {
-            color: #c5cae9 !important;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar-cliente .nav-link:hover {
-            color: #ffffff !important;
-        }
-
-        .navbar-cliente .nav-link.active {
-            color: #ffffff !important;
-            border-bottom: 2px solid #7986cb;
-        }
-
-        /* ======================================================
-           BOTÃO SAIR
-        ====================================================== */
-
-        .btn-logout {
-            color: #ef9a9a;
-            border-color: #ef9a9a;
-        }
-
-        .btn-logout:hover {
-            background-color: #ef9a9a;
-            color: #1a237e;
-        }
-
-        /* ======================================================
-           BADGE DO CARRINHO
-        ====================================================== */
-
-        .badge-carrinho {
-            background-color: #ef5350;
-            color: white;
-            font-size: 0.7rem;
-            padding: 3px 6px;
-            border-radius: 50px;
-            margin-left: 4px;
-        }
-
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="bg-gray-50 text-gray-900">
 
-    {{-- ======================================================
-        NAVBAR CLIENTE
-    ====================================================== --}}
-    <nav class="navbar navbar-expand-lg navbar-cliente sticky-top shadow">
+    {{-- NAVBAR --}}
+    <nav class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-16">
 
-        <div class="container-fluid px-4">
+                <a href="{{ route('home') }}" class="text-2xl font-bold text-indigo-700">
+                    NetCurso
+                </a>
 
-            {{-- LOGO --}}
-            <a class="navbar-brand" href="{{ route('cliente.pagina_principal') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
+                <div class="hidden md:flex items-center gap-8">
 
+                    <a href="{{ route('home') }}" class="text-gray-700 hover:text-indigo-600 font-medium">
+                        Início
+                    </a>
 
-            {{-- MENU MOBILE --}}
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarCliente"
-                aria-controls="navbarCliente"
-                aria-expanded="false"
-                aria-label="Abrir menu"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                    <a href="#cursos" class="text-gray-700 hover:text-indigo-600 font-medium">
+                        Cursos
+                    </a>
 
+                    {{-- CATEGORIAS --}}
+                    <div class="relative group">
 
-            {{-- CONTEÚDO DA NAVBAR --}}
-            <div class="collapse navbar-collapse" id="navbarCliente">
+                        <button class="flex items-center gap-1 text-gray-700 hover:text-indigo-600 font-medium">
+                            Categorias
 
-                {{-- ======================================================
-                    LINKS ESQUERDA
-                ====================================================== --}}
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-4 h-4"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke="currentColor">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      stroke-width="2"
+                                      d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
 
-                    {{-- PRODUTOS --}}
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">
-                            <i class="bi bi-shop me-1"></i>
-                            Produtos
+                        <div class="absolute hidden group-hover:block bg-white shadow-xl rounded-xl mt-3 w-80 z-50 border">
+
+                            @forelse($categorias as $categoria)
+
+                                <div class="border-b border-gray-100 py-2">
+
+                                    <a href="#"
+                                       class="block px-4 py-2 font-semibold text-gray-800 hover:text-indigo-600 hover:bg-gray-50">
+                                        {{ $categoria->nome }}
+                                    </a>
+
+                                    @if($categoria->categoriaFilhas->count() > 0)
+
+                                        @foreach($categoria->categoriaFilhas as $subcategoria)
+
+                                            <a href="#"
+                                               class="block px-8 py-1.5 text-sm text-gray-600 hover:text-indigo-600 hover:bg-gray-50">
+                                                {{ $subcategoria->nome }}
+                                            </a>
+
+                                        @endforeach
+
+                                    @else
+
+                                        <p class="px-8 py-1 text-sm text-gray-400">
+                                            Sem subcategorias
+                                        </p>
+
+                                    @endif
+
+                                </div>
+
+                            @empty
+
+                                <p class="px-4 py-3 text-gray-500 text-sm">
+                                    Nenhuma categoria cadastrada.
+                                </p>
+
+                            @endforelse
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {{-- MENU DIREITO --}}
+                <div class="flex items-center gap-4">
+
+                    @guest
+
+                        <a href="{{ route('login') }}"
+                           class="text-indigo-700 font-semibold hover:text-indigo-900">
+                            Entrar
                         </a>
-                    </li>
 
-                    {{-- CARRINHO --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-
-                            <i class="bi bi-cart-fill me-1"></i>
-                            Carrinho
-
-                            {{-- Quantidade no carrinho --}}
-                            <span class="badge-carrinho">
-                                {{ count(session('carrinho', [])) }}
-                            </span>
-
+                        <a href="{{ route('register') }}"
+                           class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">
+                            Criar Conta
                         </a>
-                    </li>
 
-                    {{-- ENDEREÇOS --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('cliente.enderecos.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>
-                            Meus Endereços
-                        </a>
-                    </li>
+                    @endguest
 
-                    {{-- COMPRAS --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-bag-check-fill me-1"></i>
-                            Minhas Compras
-                        </a>
-                    </li>
+                    @auth
 
-                </ul>
+                        @if(auth()->user()->isAdmin())
 
+                            {{-- MENU GERENCIAR ADMIN --}}
+                            <div class="relative group">
 
-                {{-- ======================================================
-                    LADO DIREITO
-                ====================================================== --}}
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                                <button class="px-4 py-2 border border-indigo-600 text-indigo-700 rounded-lg font-semibold hover:bg-indigo-50 transition">
+                                    Gerenciar
+                                </button>
 
-                    {{-- NOME DO USUÁRIO --}}
-                    <li class="nav-item">
+                                <div class="absolute right-0 hidden group-hover:block bg-white shadow-xl rounded-xl mt-3 w-72 z-50 border">
 
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>
+                                    <div class="px-4 py-3 border-b">
+                                        <p class="text-sm text-gray-500">
+                                            Administração
+                                        </p>
 
-                            {{ auth()->user()->name }}
+                                        <p class="font-semibold text-gray-800">
+                                            NetCurso
+                                        </p>
+                                    </div>
+
+                                    <div class="py-2">
+
+                                        <p class="px-4 py-2 text-xs uppercase text-gray-400 font-bold">
+                                            Categorias
+                                        </p>
+
+                                        <a href="{{ route('admin.categorias_produto.listar') }}"
+                                           class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            Listar Categorias
+                                        </a>
+
+                                        <a href="{{ route('admin.categorias_produto.create') }}"
+                                           class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            Criar Categoria
+                                        </a>
+
+                                        <hr class="my-2">
+
+                                        <p class="px-4 py-2 text-xs uppercase text-gray-400 font-bold">
+                                            Cursos
+                                        </p>
+
+                                        <a href="{{ route('admin.produtos.listar') }}"
+                                           class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            Listar Cursos
+                                        </a>
+
+                                        <a href="{{ route('admin.produtos.create') }}"
+                                           class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-indigo-600">
+                                            Criar Curso
+                                        </a>
+
+                                        <p class="px-4 py-1 text-xs text-gray-400">
+                                            As fotos serão gerenciadas na edição de cada curso.
+                                        </p>
+
+                                        <hr class="my-2">
+
+                                        <a href="{{ route('admin.admin_pagina') }}"
+                                           class="block px-4 py-2 text-indigo-700 font-semibold hover:bg-indigo-50">
+                                            Painel Administrativo
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        @endif
+
+                        <span class="text-gray-700">
+                            Olá, {{ auth()->user()->name }}
                         </span>
 
-                    </li>
-
-
-                    {{-- PERFIL --}}
-                    <li class="nav-item">
-
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-person-lines-fill me-1"></i>
-                            Perfil
-                        </a>
-
-                    </li>
-
-
-                    {{-- SAIR --}}
-                    <li class="nav-item">
-
-                        <a
-                            class="btn btn-sm btn-outline-light btn-logout"
-                            href="/sair"
-                        >
-                            <i class="bi bi-box-arrow-right me-1"></i>
+                        <a href="/sair"
+                           class="text-red-600 font-semibold hover:text-red-700">
                             Sair
                         </a>
 
-                    </li>
+                    @endauth
 
-                </ul>
+                </div>
 
             </div>
         </div>
     </nav>
 
+    {{-- HERO --}}
+    <section class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- ======================================================
-        CONTEÚDO DA PÁGINA
-    ====================================================== --}}
-    <main class="container-fluid px-4 py-4">
+        <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 rounded-2xl overflow-hidden shadow-lg">
 
-        {{-- Conteúdo futuro aqui --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center">
 
-    </main>
+                <div class="p-10 md:p-14 text-white">
+
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                        Aprenda novas habilidades sem sair de casa
+                    </h1>
+
+                    <p class="text-indigo-100 text-lg mb-8">
+                        Cursos online com acesso imediato, conteúdos práticos e aprendizado no seu ritmo.
+                    </p>
+
+                    <a href="#cursos"
+                       class="inline-block bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition">
+                        Explorar Cursos
+                    </a>
+
+                </div>
+
+                <div class="hidden md:flex justify-center p-10">
+
+                    <div class="w-80 h-56 bg-white/10 rounded-2xl flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div class="text-6xl mb-4">▶</div>
+                            <p class="text-indigo-100">
+                                Estude onde quiser
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {{-- CATEGORIAS POPULARES --}}
+    <section class="max-w-7xl mx-auto px-6 py-8">
+
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+            Categorias Populares
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+            @forelse($categorias->take(4) as $categoria)
+
+                <a href="#"
+                   class="bg-white rounded-2xl shadow-md p-6 text-center hover:shadow-lg hover:-translate-y-1 transition">
+
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        📚
+                    </div>
+
+                    <h3 class="font-bold text-gray-800">
+                        {{ $categoria->nome }}
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        {{ $categoria->categoriaFilhas->count() }} subcategorias
+                    </p>
+
+                </a>
+
+            @empty
+
+                <div class="col-span-4 bg-white rounded-xl p-6 text-center text-gray-500">
+                    Nenhuma categoria cadastrada.
+                </div>
+
+            @endforelse
+
+        </div>
+
+    </section>
+
+    {{-- CURSOS --}}
+    <section id="cursos" class="max-w-7xl mx-auto px-6 py-10">
+
+        <div class="flex justify-between items-center mb-8">
+
+            <h2 class="text-3xl font-bold text-gray-800">
+                Cursos em Destaque
+            </h2>
+
+            <a href="{{ route('cliente.produtos.listar') }}" class="text-indigo-700 font-semibold hover:text-indigo-900">
+                Ver todos
+            </a>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            @forelse($produtos as $produto)
+
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
 
 
-    {{-- Bootstrap JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+                    @if($fotoPrincipal)
+                        <img
+                            src="{{ asset('storage/' . $fotoPrincipal->nome_arquivo) }}"
+                            alt="{{ $produto->nome }}"
+                            class="w-full h-40 object-cover"
+                        >
+                    @else
+                        <div class="h-40 bg-indigo-100 flex items-center justify-center text-indigo-700 text-3xl font-bold text-center px-4">
+                            {{ \Illuminate\Support\Str::limit($produto->nome, 12) }}
+                        </div>
+                    @endif
+
+                    <div class="p-5">
+
+                        <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">
+                            {{ $produto->categoria->nome ?? 'Sem categoria' }}
+                        </span>
+
+                        <h3 class="font-bold text-lg mt-4">
+                            {{ $produto->nome }}
+                        </h3>
+
+                        <p class="text-gray-500 text-sm mt-2">
+                            {{ \Illuminate\Support\Str::limit($produto->descricao, 80) }}
+                        </p>
+
+                        <div class="flex justify-between items-center mt-6">
+
+                            <span class="font-bold text-lg">
+                                R$ {{ number_format($produto->valor, 2, ',', '.') }}
+                            </span>
+
+                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}"
+                               class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                                Ver Curso
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="col-span-4 bg-white rounded-xl p-6 text-center text-gray-500">
+                    Nenhum curso cadastrado.
+                </div>
+
+            @endforelse
+
+        </div>
+
+    </section>
+
+    {{-- CARRINHO FLUTUANTE --}}
+    <a href="#"
+       class="fixed bottom-8 right-8 bg-indigo-700 hover:bg-indigo-800 text-white w-16 h-16 rounded-full shadow-xl flex items-center justify-center text-3xl transition">
+        🛒
+
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
+            0
+        </span>
+    </a>
+
+    {{-- FOOTER --}}
+    <footer class="bg-indigo-900 text-white mt-16 py-8">
+
+        <div class="max-w-7xl mx-auto px-6 text-center">
+
+            <h3 class="text-xl font-bold">
+                NetCurso
+            </h3>
+
+            <p class="text-indigo-200 mt-2">
+                Plataforma de cursos online para aprender onde e quando quiser.
+            </p>
+
+        </div>
+
+    </footer>
 
 </body>
 </html>
