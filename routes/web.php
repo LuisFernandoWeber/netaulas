@@ -3,9 +3,11 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CarrinhoController;
 use App\Http\Controllers\CidadeController;
 use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
+use App\Http\Controllers\FotosProdutoController;
 use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
 
@@ -64,6 +66,11 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     Route::get('/produtos/{id}/editar', [ProdutoController::class, 'edit'])->name('produtos.editar');
     Route::put('/produtos/{id}', [ProdutoController::class, 'update'])->name('produtos.update');
     Route::delete('/produtos/{id}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
+
+    // Excluir foto individual (dentro da tela de editar produto)
+    Route::delete('/produtos/{idProduto}/fotos/{idFoto}', [ProdutoController::class, 'destroyFoto'])->name('produtos.fotos.destroy');
+
+
 });
 
 // Rotas de cliente
@@ -84,13 +91,30 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     Route::get('/produtos', [ProdutoController::class, 'listCliente'])->name('produtos.listar');
     Route::get('/produtos/{slug}', [ProdutoController::class, 'showCliente'])->name('produtos.detalhes');
 
+
+    // Carrinho
+    Route::get('/carrinho', [CarrinhoController::class, 'index'])->name('carrinho.index');
+    Route::post('/carrinho/{id}', [CarrinhoController::class, 'adicionar'])->name('carrinho.adicionar');
+    Route::patch('/carrinho/{id}', [CarrinhoController::class, 'atualizar'])->name('carrinho.atualizar');
+    Route::delete('/carrinho/{id}', [CarrinhoController::class, 'remover'])->name('carrinho.remover');
+    Route::delete('/carrinho', [CarrinhoController::class, 'limpar'])->name('carrinho.limpar');
+
+    // Vendas
+    Route::get('/checkout', [VendaController::class, 'checkout'])->name('vendas.checkout');
+    Route::post('/checkout', [VendaController::class, 'finalizar'])->name('vendas.finalizar');
+    Route::get('/vendas/{id}/sucesso', [VendaController::class, 'sucesso'])->name('vendas.sucesso');
+
+
+    // Minhas compras
+    Route::get('/minhas-compras', [VendaController::class, 'minhasCompras'])->name('vendas.minhas_compras');
+    Route::get('/minhas-compras/{id}', [VendaController::class, 'detalheCompra'])->name('vendas.detalhe_compra');
 });
 
 
 
 // APENAS PARA TESTE, remover depois porque logout é uma funcão e não uma rota e tava com preguisa de adicionar um botão em todas as views
 Route::get('/sair', function () {
-    auth()->logout();
+    auth()->logout();   
     return redirect('/login');
 });
 
