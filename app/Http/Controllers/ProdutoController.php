@@ -188,13 +188,25 @@ class ProdutoController extends Controller
     // =========================================================
 
     // Vitrine: lista produtos com estoque disponível
-    public function listCliente(): View
-    {
-        $produtos = Produto::with(['categoria', 'fotos' => fn($q) => $q->where('capa', true)])
-                           ->where('quantidade', '>', 0)
-                           ->paginate(12);
+    public function listCliente(Request $request): View{
+        $categorias = CategoriaProduto::orderBy('nome')->get();
 
-        return view('cliente.produtos.listar', compact('produtos'));
+        $query = Produto::with(['categoria', 'fotos' => fn($q) => $q->where('capa', true)])
+                        ->where('quantidade', '>', 0);
+
+        if ($request->filled('categoria')) {
+            // Coleta o ID da categoria selecionada + IDs de todas as filhas
+            $ids = $categorias
+                ->where('id', $request->categoria)
+                ->merge($categorias->where('id_categoria_pai', $request->categoria))
+                ->pluck('id');
+
+            $query->whereIn('id_categoria', $ids);
+        }
+
+        $produtos = $query->paginate(12);
+
+        return view('cliente.produtos.listar', compact('produtos', 'categorias'));
     }
 
     // Detalhe do produto pelo slug

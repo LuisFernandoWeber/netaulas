@@ -1,294 +1,253 @@
-{{--
-    ============================================================
-    admin/produtos/criar.blade.php
-    ============================================================
---}}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCurso - Novo Produto</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        body { background-color: #f4f6f9; }
-        .navbar-admin { background-color: #1a237e; }
-        .navbar-admin .navbar-brand { color: #fff; font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
-        .navbar-admin .nav-link { color: #c5cae9 !important; font-weight: 500; }
-        .navbar-admin .nav-link:hover { color: #fff !important; }
-        .btn-logout { color: #ef9a9a; border-color: #ef9a9a; }
-        .btn-logout:hover { background-color: #ef9a9a; color: #1a237e; }
+{{-- resources/views/admin/produtos/criar.blade.php --}}
 
-        /* Preview das fotos */
-        .preview-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-        .preview-item {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 3px solid #dee2e6;
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
-        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
-        .preview-item.selecionada { border-color: #1a237e; }
-        .preview-item .badge-capa {
-            position: absolute;
-            top: 4px;
-            left: 4px;
-            background: #1a237e;
-            color: white;
-            font-size: 0.65rem;
-            padding: 2px 6px;
-            border-radius: 4px;
-            display: none;
-        }
-        .preview-item.selecionada .badge-capa { display: block; }
-        .preview-item .overlay-capa {
-            position: absolute;
-            inset: 0;
-            background: rgba(26,35,126,0.15);
-            display: none;
-        }
-        .preview-item.selecionada .overlay-capa { display: block; }
-        .drop-area {
-            border: 2px dashed #7986cb;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            background: #f0f2ff;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .drop-area:hover { background: #e3e7ff; }
-        .contador-fotos { font-size: 0.85rem; color: #5c6bc0; font-weight: 500; }
-    </style>
-</head>
-<body>
+@extends('admin.layouts.app')
 
-    {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso Admin
+@section('title', 'NetCurso — Novo Produto')
+
+@section('content')
+
+<div class="max-w-4xl mx-auto px-6 py-8">
+
+    {{-- Cabeçalho --}}
+    <div class="flex items-center gap-3 mb-6">
+        <a href="{{ route('admin.produtos.listar') }}"
+           class="text-gray-400 hover:text-indigo-600 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Novo Produto</h1>
+            <p class="text-sm text-gray-500 mt-0.5">Cadastre um novo curso na plataforma NetCurso.</p>
+        </div>
+    </div>
+
+    {{-- Erros --}}
+    @if($errors->any())
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 mb-6">
+            <div class="flex items-center gap-2 mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-semibold text-sm">Corrija os erros abaixo:</span>
+            </div>
+            <ul class="list-disc list-inside text-sm space-y-0.5 pl-1">
+                @foreach($errors->all() as $erro)
+                    <li>{{ $erro }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('admin.produtos.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        @csrf
+
+        {{-- Dados do produto --}}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+            <div class="bg-indigo-900 px-6 py-4">
+                <h2 class="text-white font-semibold text-base flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Dados do Produto
+                </h2>
+            </div>
+            <div class="p-6 space-y-5">
+
+                {{-- Nome --}}
+                <div>
+                    <label for="nome" class="block text-sm font-semibold text-gray-700 mb-1">
+                        Nome <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="nome" name="nome" value="{{ old('nome') }}"
+                           placeholder="Ex: Curso de PHP do Zero ao Avançado"
+                           class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition @error('nome') border-red-400 @enderror">
+                    @error('nome') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                {{-- Descrição --}}
+                <div>
+                    <label for="descricao" class="block text-sm font-semibold text-gray-700 mb-1">
+                        Descrição <span class="text-red-500">*</span>
+                    </label>
+                    <textarea id="descricao" name="descricao" rows="4"
+                              placeholder="Descreva o conteúdo do curso..."
+                              class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition @error('descricao') border-red-400 @enderror">{{ old('descricao') }}</textarea>
+                    @error('descricao') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                {{-- Valor / Qtd / Categoria --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div>
+                        <label for="valor" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Valor (R$) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="valor" name="valor" step="0.01" min="0"
+                               value="{{ old('valor') }}" placeholder="0,00"
+                               class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition @error('valor') border-red-400 @enderror">
+                        @error('valor') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="quantidade" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Qtd. em Estoque <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="quantidade" name="quantidade" min="0"
+                               value="{{ old('quantidade', 0) }}"
+                               class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition @error('quantidade') border-red-400 @enderror">
+                        @error('quantidade') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="id_categoria" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Categoria <span class="text-red-500">*</span>
+                        </label>
+                        <select id="id_categoria" name="id_categoria"
+                                class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition @error('id_categoria') border-red-400 @enderror">
+                            <option value="">Selecione...</option>
+                            @foreach($categorias as $cat)
+                                <option value="{{ $cat->id }}" {{ old('id_categoria') == $cat->id ? 'selected' : '' }}>
+                                    {{ $cat->categoriaPai ? $cat->categoriaPai->nome . ' › ' : '' }}{{ $cat->nome }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('id_categoria') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {{-- Fotos --}}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+            <div class="bg-indigo-900 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-white font-semibold text-base flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Fotos do Produto
+                </h2>
+                <span id="contador" class="text-indigo-300 text-sm font-medium">0/5 fotos</span>
+            </div>
+            <div class="p-6">
+
+                <p class="text-sm text-gray-500 mb-4">
+                    Adicione até <strong>5 fotos</strong>. Clique em uma foto para defini-la como <strong>capa</strong>.
+                    Formatos aceitos: JPG, JPEG, PNG, WEBP. Tamanho máximo: 2 MB por foto.
+                </p>
+
+                {{-- Drop area --}}
+                <div id="dropArea"
+                     onclick="document.getElementById('inputFotos').click()"
+                     class="border-2 border-dashed border-indigo-300 rounded-xl p-8 text-center bg-indigo-50 hover:bg-indigo-100 cursor-pointer transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto text-indigo-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p class="text-sm text-gray-500">Clique para selecionar as fotos</p>
+                    <p class="text-xs text-gray-400 mt-1">ou arraste e solte aqui</p>
+                </div>
+
+                <input type="file" id="inputFotos" name="fotos[]" multiple accept="image/*" class="hidden">
+                <input type="hidden" name="foto_capa" id="fotoCapa" value="0">
+
+                @error('fotos') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                @error('fotos.*') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+
+                <div id="previewGrid" class="flex flex-wrap gap-3 mt-4"></div>
+
+                <p class="text-xs text-gray-400 mt-3">
+                    A primeira foto adicionada será automaticamente a capa. Clique em outra para alterar.
+                </p>
+
+            </div>
+        </div>
+
+        {{-- Botões --}}
+        <div class="flex justify-end gap-3">
+            <a href="{{ route('admin.produtos.listar') }}"
+               class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">
+                Cancelar
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdmin">
-                <span class="navbar-toggler-icon"></span>
+            <button type="submit"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Salvar Produto
             </button>
-            <div class="collapse navbar-collapse" id="navbarAdmin">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.usuarios.listar') }}"><i class="bi bi-people-fill me-1"></i>Usuários</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.cidades.listar') }}"><i class="bi bi-geo-alt-fill me-1"></i>Cidades</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.categorias_produto.listar') }}"><i class="bi bi-tags-fill me-1"></i>Categorias</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{{ route('admin.produtos.listar') }}"><i class="bi bi-box-seam-fill me-1"></i>Produtos</a></li>
-                </ul>
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item"><span class="nav-link text-white"><i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}</span></li>
-                    <li class="nav-item"><a class="btn btn-sm btn-outline-light btn-logout" href="/sair"><i class="bi bi-box-arrow-right me-1"></i>Sair</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container py-4" style="max-width: 860px;">
-
-        {{-- CABEÇALHO --}}
-        <div class="d-flex align-items-center gap-2 mb-4">
-            <a href="{{ route('admin.produtos.listar') }}" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-arrow-left"></i>
-            </a>
-            <h4 class="mb-0 fw-bold"><i class="bi bi-plus-circle-fill me-2 text-primary"></i>Novo Produto</h4>
         </div>
 
-        @if($errors->any())
-            <div class="alert alert-danger">
-                <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                <ul class="mb-0 mt-1">
-                    @foreach($errors->all() as $erro)
-                        <li>{{ $erro }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    </form>
+</div>
 
-        <form action="{{ route('admin.produtos.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
+@push('scripts')
+<style>
+    .foto-preview {
+        position: relative; width: 112px; height: 112px;
+        border-radius: 12px; overflow: hidden;
+        border: 3px solid #e5e7eb; cursor: pointer;
+        transition: border-color 0.2s;
+    }
+    .foto-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .foto-preview.selecionada { border-color: #4338ca; }
+    .foto-preview .badge-capa {
+        position: absolute; top: 4px; left: 4px;
+        background: #4338ca; color: white;
+        font-size: 0.6rem; font-weight: 700; letter-spacing: 0.05em;
+        padding: 2px 6px; border-radius: 4px; display: none;
+        text-transform: uppercase;
+    }
+    .foto-preview.selecionada .badge-capa { display: block; }
+    .foto-preview .overlay {
+        position: absolute; inset: 0;
+        background: rgba(67,56,202,0.12); display: none;
+    }
+    .foto-preview.selecionada .overlay { display: block; }
+</style>
+<script>
+    const input     = document.getElementById('inputFotos');
+    const grid      = document.getElementById('previewGrid');
+    const fotoCapa  = document.getElementById('fotoCapa');
+    const contador  = document.getElementById('contador');
+    const dropArea  = document.getElementById('dropArea');
+    const MAX = 5;
 
-            {{-- DADOS DO PRODUTO --}}
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-white fw-semibold border-bottom">
-                    <i class="bi bi-info-circle-fill me-2 text-primary"></i>Dados do Produto
-                </div>
-                <div class="card-body">
+    dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('bg-indigo-100'); });
+    dropArea.addEventListener('dragleave', () => dropArea.classList.remove('bg-indigo-100'));
+    dropArea.addEventListener('drop', e => { e.preventDefault(); dropArea.classList.remove('bg-indigo-100'); processarArquivos(e.dataTransfer.files); });
+    input.addEventListener('change', () => processarArquivos(input.files));
 
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Nome <span class="text-danger">*</span></label>
-                        <input type="text" name="nome" class="form-control @error('nome') is-invalid @enderror"
-                               value="{{ old('nome') }}" placeholder="Ex: Curso de PHP do Zero ao Avançado">
-                        @error('nome')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Descrição <span class="text-danger">*</span></label>
-                        <textarea name="descricao" rows="4" class="form-control @error('descricao') is-invalid @enderror"
-                                  placeholder="Descreva o conteúdo do curso...">{{ old('descricao') }}</textarea>
-                        @error('descricao')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Valor (R$) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.01" min="0" name="valor"
-                                   class="form-control @error('valor') is-invalid @enderror"
-                                   value="{{ old('valor') }}" placeholder="0,00">
-                            @error('valor')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Quantidade em Estoque <span class="text-danger">*</span></label>
-                            <input type="number" min="0" name="quantidade"
-                                   class="form-control @error('quantidade') is-invalid @enderror"
-                                   value="{{ old('quantidade', 0) }}">
-                            @error('quantidade')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Categoria <span class="text-danger">*</span></label>
-                            <select name="id_categoria" class="form-select @error('id_categoria') is-invalid @enderror">
-                                <option value="">Selecione...</option>
-                                @foreach($categorias as $cat)
-                                    <option value="{{ $cat->id }}" {{ old('id_categoria') == $cat->id ? 'selected' : '' }}>
-                                        {{ $cat->categoriaPai ? $cat->categoriaPai->nome . ' › ' : '' }}{{ $cat->nome }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('id_categoria')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            {{-- FOTOS --}}
-            <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-white fw-semibold border-bottom d-flex justify-content-between align-items-center">
-                    <span><i class="bi bi-images me-2 text-primary"></i>Fotos do Produto</span>
-                    <span class="contador-fotos" id="contador">0/5 fotos</span>
-                </div>
-                <div class="card-body">
-
-                    <p class="text-muted small mb-3">
-                        Adicione até <strong>5 fotos</strong>. Clique em uma foto para definí-la como <strong>capa</strong>.
-                        Formatos aceitos: JPG, JPEG, PNG, WEBP. Tamanho máximo: 2MB por foto.
-                    </p>
-
-                    {{-- Área de upload --}}
-                    <div class="drop-area" id="dropArea" onclick="document.getElementById('inputFotos').click()">
-                        <i class="bi bi-cloud-upload fs-2 text-primary"></i>
-                        <p class="mb-0 mt-2 text-muted">Clique para selecionar as fotos</p>
-                        <small class="text-muted">ou arraste e solte aqui</small>
-                    </div>
-
-                    <input type="file" id="inputFotos" name="fotos[]" multiple accept="image/*" class="d-none">
-
-                    {{-- Campo oculto que guarda o índice da foto capa --}}
-                    <input type="hidden" name="foto_capa" id="fotoCapa" value="0">
-
-                    @error('fotos')<div class="text-danger small mt-2"><i class="bi bi-exclamation-circle me-1"></i>{{ $message }}</div>@enderror
-                    @error('fotos.*')<div class="text-danger small mt-2"><i class="bi bi-exclamation-circle me-1"></i>{{ $message }}</div>@enderror
-
-                    {{-- Preview das fotos --}}
-                    <div class="preview-grid" id="previewGrid"></div>
-
-                    <p class="text-muted small mt-3 mb-0">
-                        <i class="bi bi-info-circle me-1"></i>
-                        A primeira foto adicionada será automaticamente a capa. Clique em outra para alterar.
-                    </p>
-
-                </div>
-            </div>
-
-            {{-- BOTÕES --}}
-            <div class="d-flex gap-2 justify-content-end">
-                <a href="{{ route('admin.produtos.listar') }}" class="btn btn-outline-secondary">
-                    <i class="bi bi-x-lg me-1"></i>Cancelar
-                </a>
-                <button type="submit" class="btn btn-primary px-4">
-                    <i class="bi bi-check-lg me-1"></i>Salvar Produto
-                </button>
-            </div>
-
-        </form>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const input       = document.getElementById('inputFotos');
-        const grid        = document.getElementById('previewGrid');
-        const fotoCapa    = document.getElementById('fotoCapa');
-        const contador    = document.getElementById('contador');
-        const dropArea    = document.getElementById('dropArea');
-        const MAX_FOTOS   = 5;
-
-        // Drag & drop
-        dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.style.background = '#e3e7ff'; });
-        dropArea.addEventListener('dragleave', () => { dropArea.style.background = ''; });
-        dropArea.addEventListener('drop', e => {
-            e.preventDefault();
-            dropArea.style.background = '';
-            const dt = e.dataTransfer;
-            processarArquivos(dt.files);
+    function processarArquivos(files) {
+        const atuais = grid.querySelectorAll('.foto-preview').length;
+        const disp = MAX - atuais;
+        if (disp <= 0) { alert('Limite de 5 fotos atingido.'); return; }
+        Array.from(files).slice(0, disp).forEach((file, i) => {
+            const indice = atuais + i;
+            const reader = new FileReader();
+            reader.onload = e => adicionarPreview(e.target.result, indice);
+            reader.readAsDataURL(file);
         });
+    }
 
-        input.addEventListener('change', () => processarArquivos(input.files));
+    function adicionarPreview(src, indice) {
+        const item = document.createElement('div');
+        item.className = 'foto-preview' + (indice === 0 ? ' selecionada' : '');
+        item.dataset.indice = indice;
+        item.innerHTML = `<img src="${src}"><div class="overlay"></div><span class="badge-capa">Capa</span>`;
+        item.addEventListener('click', () => selecionarCapa(indice));
+        grid.appendChild(item);
+        if (indice === 0) fotoCapa.value = 0;
+        atualizarContador();
+    }
 
-        function processarArquivos(files) {
-            const itensAtuais = grid.querySelectorAll('.preview-item').length;
-            const disponiveis = MAX_FOTOS - itensAtuais;
+    function selecionarCapa(indice) {
+        grid.querySelectorAll('.foto-preview').forEach(el => el.classList.remove('selecionada'));
+        grid.querySelector(`[data-indice="${indice}"]`)?.classList.add('selecionada');
+        fotoCapa.value = indice;
+    }
 
-            if (disponiveis <= 0) {
-                alert('Limite de 5 fotos atingido.');
-                return;
-            }
+    function atualizarContador() {
+        contador.textContent = `${grid.querySelectorAll('.foto-preview').length}/5 fotos`;
+    }
+</script>
+@endpush
 
-            const arquivos = Array.from(files).slice(0, disponiveis);
-            arquivos.forEach((file, i) => {
-                const indice = itensAtuais + i;
-                const reader = new FileReader();
-                reader.onload = e => adicionarPreview(e.target.result, indice);
-                reader.readAsDataURL(file);
-            });
-
-            atualizarContador();
-        }
-
-        function adicionarPreview(src, indice) {
-            const item = document.createElement('div');
-            item.className = 'preview-item' + (indice === 0 ? ' selecionada' : '');
-            item.dataset.indice = indice;
-            item.innerHTML = `
-                <img src="${src}" alt="Foto ${indice + 1}">
-                <div class="overlay-capa"></div>
-                <span class="badge-capa">Capa</span>
-            `;
-            item.addEventListener('click', () => selecionarCapa(indice));
-            grid.appendChild(item);
-
-            if (indice === 0) fotoCapa.value = 0;
-            atualizarContador();
-        }
-
-        function selecionarCapa(indice) {
-            grid.querySelectorAll('.preview-item').forEach(el => el.classList.remove('selecionada'));
-            const selecionado = grid.querySelector(`[data-indice="${indice}"]`);
-            if (selecionado) selecionado.classList.add('selecionada');
-            fotoCapa.value = indice;
-        }
-
-        function atualizarContador() {
-            const total = grid.querySelectorAll('.preview-item').length;
-            contador.textContent = `${total}/5 fotos`;
-        }
-    </script>
-</body>
-</html>
+@endsection

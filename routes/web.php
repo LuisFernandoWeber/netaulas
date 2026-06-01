@@ -10,6 +10,7 @@ use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\FotosProdutoController;
 use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\VendaController;
 
 Route::get('/dashboard', function () {
     if (auth()->user()->isAdmin()) {
