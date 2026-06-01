@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('quantidade')->default(0);
             $table->string('slug', 255)->unique();
             $table->decimal('valor', 10, 2);
+            $table->string('url_video', 500)->nullable();
             $table->foreignId('id_categoria')->constrained('categorias_produto', 'id');
             $table->softDeletes();
             $table->timestamps();

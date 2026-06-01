@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
@@ -20,6 +21,7 @@ class Produto extends Model
         'quantidade',
         'slug',
         'valor',
+        'url_video',
         'id_categoria'
     ];
 
@@ -59,5 +61,9 @@ class Produto extends Model
     public function fotos(): HasMany
     {
         return $this->hasMany(FotoProduto::class, 'id_produto');
+    }
+
+    public function vendas(): BelongsToMany{
+        return $this->belongsToMany(Venda::class, 'venda_produto', 'id_produto', 'id_venda');
     }
 }

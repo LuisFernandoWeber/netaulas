@@ -106,9 +106,13 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     Route::get('/vendas/{id}/sucesso', [VendaController::class, 'sucesso'])->name('vendas.sucesso');
 
 
-    // Minhas compras
+    // Minhas compras - APAGAR ESSA BOSTA
     Route::get('/minhas-compras', [VendaController::class, 'minhasCompras'])->name('vendas.minhas_compras');
     Route::get('/minhas-compras/{id}', [VendaController::class, 'detalheCompra'])->name('vendas.detalhe_compra');
+
+    // Meus Cursos
+    Route::get('/meus-cursos', [VendaController::class, 'meusCursos'])->name('vendas.meus_cursos');
+    Route::get('/meus-cursos/{slug}', [VendaController::class, 'assistirCurso'])->name('vendas.assistir');
 });
 
 

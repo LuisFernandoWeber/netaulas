@@ -40,6 +40,7 @@ class ProdutoController extends Controller
             'descricao'    => ['required', 'string'],
             'quantidade'   => ['required', 'integer', 'min:0'],
             'valor'        => ['required', 'numeric', 'min:0'],
+            'url_video' => ['nullable', 'url', 'max:500'],
             'id_categoria' => ['required', 'exists:categorias_produto,id'],
             'fotos'        => ['nullable', 'array', 'max:5'],
             'fotos.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -53,6 +54,7 @@ class ProdutoController extends Controller
             'quantidade'   => $request->quantidade,
             'slug'         => Produto::gerarSlugUnico($request->nome),
             'valor'        => $request->valor,
+            'url_video' => $request->url_video,
             'id_categoria' => $request->id_categoria,
         ]);
 
@@ -96,6 +98,7 @@ class ProdutoController extends Controller
             'descricao'    => ['required', 'string'],
             'quantidade'   => ['required', 'integer', 'min:0'],
             'valor'        => ['required', 'numeric', 'min:0'],
+            'url_video' => ['nullable', 'url', 'max:500'],
             'id_categoria' => ['required', 'exists:categorias_produto,id'],
             'fotos'        => ['nullable', 'array'],
             'fotos.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -122,6 +125,7 @@ class ProdutoController extends Controller
             'quantidade'   => $request->quantidade,
             'slug'         => $slug,
             'valor'        => $request->valor,
+            'url_video' => $request->url_video,
             'id_categoria' => $request->id_categoria,
         ]);
 
