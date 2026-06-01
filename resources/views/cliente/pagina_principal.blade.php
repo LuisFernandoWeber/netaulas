@@ -64,7 +64,7 @@
 
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-3xl font-bold text-gray-800">Cursos em Destaque</h2>
-            <a href="{{ route('cliente.produtos.listar') }}"
+            <a href="{{ route('produtos.listar.publico') }}"
                class="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
                 Ver todos →
             </a>
@@ -107,7 +107,7 @@
                             <span class="font-extrabold text-lg text-gray-900">
                                 R$ {{ number_format($produto->valor, 2, ',', '.') }}
                             </span>
-                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}"
+                            <a href="{{ route('produtos.detalhes.publico', $produto->slug) }}"
                                class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors">
                                 Ver Curso
                             </a>
