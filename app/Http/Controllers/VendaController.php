@@ -127,10 +127,7 @@ class VendaController extends Controller
         return view('cliente.vendas.sucesso', compact('venda'));
     }
 
-    /**
-     * Lista todas as compras do cliente autenticado.
-     * Suporta filtro por período via query string: ?periodo=30 (dias)
-     */
+    // Joga fora essa pora que não funciona e não vai dar tempo /////////////
     public function minhasCompras(Request $request): View
     {
         $periodo = $request->query('periodo'); // null = todas
@@ -146,6 +143,26 @@ class VendaController extends Controller
         $vendas = $query->paginate(12)->withQueryString();
 
         return view('cliente.vendas.minhas_compras', compact('vendas', 'periodo'));
+    }
+
+    public function meusCursos(): View
+    {
+        $produtos = Produto::with(['fotos', 'categoria'])
+            ->whereHas('vendas', fn($q) => $q->where('user_id', auth()->id()))
+            ->get();
+
+        return view('cliente.vendas.meus_cursos', compact('produtos'));
+    }
+
+    public function assistirCurso(string $slug): View
+    {
+        // Busca o produto pelo slug e garante que o usuário logado realmente comprou este curso
+        $produto = Produto::where('slug', $slug)
+            ->whereHas('vendas', fn($q) => $q->where('user_id', auth()->id()))
+            ->firstOrFail(); // Retorna 404 se o curso não existir ou não foi comprado
+
+        // Retorne a view correspondente que você usará para o player de vídeo/aulas
+        return view('cliente.vendas.assistir', compact('produto'));
     }
 
     /**

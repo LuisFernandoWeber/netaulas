@@ -1,235 +1,127 @@
-{{--
-    ============================================================
-    cliente_pagina.blade.php
-    Página principal do painel do cliente.
-    ============================================================
---}}
+@extends('cliente.layouts.app')
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'NetCurso — Aprenda sem sair de casa')
 
-    <title>NetCurso - Cliente</title>
+@section('content')
 
-    {{-- Bootstrap 5 --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    {{-- ===== HERO ===== --}}
+    <section class="max-w-7xl mx-auto px-6 py-8">
+        <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 rounded-2xl overflow-hidden shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center">
 
-    {{-- Bootstrap Icons --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        rel="stylesheet"
-    >
+                <div class="p-10 md:p-14 text-white">
+                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+                        Aprenda novas habilidades sem sair de casa
+                    </h1>
+                    <p class="text-indigo-200 text-lg mb-8">
+                        Cursos online com acesso imediato, conteúdos práticos e aprendizado no seu ritmo.
+                    </p>
+                    <a href="#cursos"
+                       class="inline-block bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition shadow-md">
+                        Explorar Cursos
+                    </a>
+                </div>
 
-    <style>
-
-        body {
-            background-color: #f4f6f9;
-        }
-
-        /* ======================================================
-           NAVBAR CLIENTE
-        ====================================================== */
-
-        .navbar-cliente {
-            background-color: #1a237e;
-        }
-
-        .navbar-cliente .navbar-brand {
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .navbar-cliente .nav-link {
-            color: #c5cae9 !important;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar-cliente .nav-link:hover {
-            color: #ffffff !important;
-        }
-
-        .navbar-cliente .nav-link.active {
-            color: #ffffff !important;
-            border-bottom: 2px solid #7986cb;
-        }
-
-        /* ======================================================
-           BOTÃO SAIR
-        ====================================================== */
-
-        .btn-logout {
-            color: #ef9a9a;
-            border-color: #ef9a9a;
-        }
-
-        .btn-logout:hover {
-            background-color: #ef9a9a;
-            color: #1a237e;
-        }
-
-        /* ======================================================
-           BADGE DO CARRINHO
-        ====================================================== */
-
-        .badge-carrinho {
-            background-color: #ef5350;
-            color: white;
-            font-size: 0.7rem;
-            padding: 3px 6px;
-            border-radius: 50px;
-            margin-left: 4px;
-        }
-
-    </style>
-</head>
-
-<body>
-
-    {{-- ======================================================
-        NAVBAR CLIENTE
-    ====================================================== --}}
-    <nav class="navbar navbar-expand-lg navbar-cliente sticky-top shadow">
-
-        <div class="container-fluid px-4">
-
-            {{-- LOGO --}}
-            <a class="navbar-brand" href="{{ route('cliente.pagina_principal') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
-
-
-            {{-- MENU MOBILE --}}
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarCliente"
-                aria-controls="navbarCliente"
-                aria-expanded="false"
-                aria-label="Abrir menu"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-
-            {{-- CONTEÚDO DA NAVBAR --}}
-            <div class="collapse navbar-collapse" id="navbarCliente">
-
-                {{-- ======================================================
-                    LINKS ESQUERDA
-                ====================================================== --}}
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                    {{-- PRODUTOS --}}
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">
-                            <i class="bi bi-shop me-1"></i>
-                            Produtos
-                        </a>
-                    </li>
-
-                    {{-- CARRINHO --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-
-                            <i class="bi bi-cart-fill me-1"></i>
-                            Carrinho
-
-                            {{-- Quantidade no carrinho --}}
-                            <span class="badge-carrinho">
-                                {{ count(session('carrinho', [])) }}
-                            </span>
-
-                        </a>
-                    </li>
-
-                    {{-- ENDEREÇOS --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('cliente.enderecos.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>
-                            Meus Endereços
-                        </a>
-                    </li>
-
-                    {{-- COMPRAS --}}
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-bag-check-fill me-1"></i>
-                            Minhas Compras
-                        </a>
-                    </li>
-
-                </ul>
-
-
-                {{-- ======================================================
-                    LADO DIREITO
-                ====================================================== --}}
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
-
-                    {{-- NOME DO USUÁRIO --}}
-                    <li class="nav-item">
-
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>
-
-                            {{ auth()->user()->name }}
-                        </span>
-
-                    </li>
-
-
-                    {{-- PERFIL --}}
-                    <li class="nav-item">
-
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-person-lines-fill me-1"></i>
-                            Perfil
-                        </a>
-
-                    </li>
-
-
-                    {{-- SAIR --}}
-                    <li class="nav-item">
-
-                        <a
-                            class="btn btn-sm btn-outline-light btn-logout"
-                            href="/sair"
-                        >
-                            <i class="bi bi-box-arrow-right me-1"></i>
-                            Sair
-                        </a>
-
-                    </li>
-
-                </ul>
-
+                <div class="hidden md:flex justify-center p-10">
+                    <div class="w-80 h-56 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                        <div class="text-center text-white">
+                            <div class="text-6xl mb-4">▶</div>
+                            <p class="text-indigo-200 font-medium">Estude onde quiser</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </section>
 
+    
+    {{-- ===== CATEGORIAS POPULARES ===== --}}
+    <section class="max-w-7xl mx-auto px-6 py-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">Categorias Populares</h2>
 
-    {{-- ======================================================
-        CONTEÚDO DA PÁGINA
-    ====================================================== --}}
-    <main class="container-fluid px-4 py-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            @forelse($categorias->take(4) as $categoria)
+                <a href="#"
+                   class="bg-white rounded-2xl shadow-md p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-200">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        📚
+                    </div>
+                    <h3 class="font-bold text-gray-800">{{ $categoria->nome }}</h3>
+                    <p class="text-sm text-gray-500 mt-1">
+                        {{ $categoria->categoriaFilhas->count() }} subcategorias
+                    </p>
+                </a>
+            @empty
+                <div class="col-span-4 bg-white rounded-xl p-6 text-center text-gray-400">
+                    Nenhuma categoria cadastrada.
+                </div>
+            @endforelse
+        </div>
+    </section>
 
-        {{-- Conteúdo futuro aqui --}}
+    {{-- ===== CURSOS EM DESTAQUE ===== --}}
+    <section id="cursos" class="max-w-7xl mx-auto px-6 py-10">
 
-    </main>
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800">Cursos em Destaque</h2>
+            <a href="{{ route('cliente.produtos.listar') }}"
+               class="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+                Ver todos →
+            </a>
+        </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            @forelse($produtos as $produto)
+                @php
+                    $fotoCapa = $produto->fotos->firstWhere('capa', true) ?? $produto->fotos->first();
+                @endphp
 
-    {{-- Bootstrap JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col">
 
-</body>
-</html>
+                    {{-- Imagem / Placeholder --}}
+                    @if($fotoCapa)
+                        <img src="{{ asset('storage/' . $fotoCapa->caminho) }}"
+                             alt="{{ $produto->nome }}"
+                             class="w-full h-40 object-cover">
+                    @else
+                        <div class="h-40 bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center text-indigo-600 text-2xl font-bold px-4 text-center">
+                            {{ \Illuminate\Support\Str::limit($produto->nome, 20) }}
+                        </div>
+                    @endif
+
+                    <div class="p-5 flex flex-col flex-1">
+
+                        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-medium w-fit">
+                            {{ $produto->categoria->nome ?? 'Sem categoria' }}
+                        </span>
+
+                        <h3 class="font-bold text-gray-800 text-base mt-3 leading-snug">
+                            {{ $produto->nome }}
+                        </h3>
+
+                        <p class="text-gray-500 text-sm mt-2 flex-1">
+                            {{ \Illuminate\Support\Str::limit($produto->descricao, 80) }}
+                        </p>
+
+                        <div class="flex justify-between items-center mt-5 pt-4 border-t border-gray-100">
+                            <span class="font-extrabold text-lg text-gray-900">
+                                R$ {{ number_format($produto->valor, 2, ',', '.') }}
+                            </span>
+                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}"
+                               class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors">
+                                Ver Curso
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-4 bg-white rounded-xl p-8 text-center text-gray-400">
+                    Nenhum curso cadastrado ainda.
+                </div>
+            @endforelse
+        </div>
+
+    </section>
+
+@endsection

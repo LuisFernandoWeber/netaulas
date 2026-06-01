@@ -40,6 +40,7 @@ class ProdutoController extends Controller
             'descricao'    => ['required', 'string'],
             'quantidade'   => ['required', 'integer', 'min:0'],
             'valor'        => ['required', 'numeric', 'min:0'],
+            'url_video' => ['nullable', 'url', 'max:500'],
             'id_categoria' => ['required', 'exists:categorias_produto,id'],
             'fotos'        => ['nullable', 'array', 'max:5'],
             'fotos.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -53,6 +54,7 @@ class ProdutoController extends Controller
             'quantidade'   => $request->quantidade,
             'slug'         => Produto::gerarSlugUnico($request->nome),
             'valor'        => $request->valor,
+            'url_video' => $request->url_video,
             'id_categoria' => $request->id_categoria,
         ]);
 
@@ -96,6 +98,7 @@ class ProdutoController extends Controller
             'descricao'    => ['required', 'string'],
             'quantidade'   => ['required', 'integer', 'min:0'],
             'valor'        => ['required', 'numeric', 'min:0'],
+            'url_video' => ['nullable', 'url', 'max:500'],
             'id_categoria' => ['required', 'exists:categorias_produto,id'],
             'fotos'        => ['nullable', 'array'],
             'fotos.*'      => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -122,6 +125,7 @@ class ProdutoController extends Controller
             'quantidade'   => $request->quantidade,
             'slug'         => $slug,
             'valor'        => $request->valor,
+            'url_video' => $request->url_video,
             'id_categoria' => $request->id_categoria,
         ]);
 
@@ -188,13 +192,25 @@ class ProdutoController extends Controller
     // =========================================================
 
     // Vitrine: lista produtos com estoque disponível
-    public function listCliente(): View
-    {
-        $produtos = Produto::with(['categoria', 'fotos' => fn($q) => $q->where('capa', true)])
-                           ->where('quantidade', '>', 0)
-                           ->paginate(12);
+    public function listCliente(Request $request): View{
+        $categorias = CategoriaProduto::orderBy('nome')->get();
 
-        return view('cliente.produtos.listar', compact('produtos'));
+        $query = Produto::with(['categoria', 'fotos' => fn($q) => $q->where('capa', true)])
+                        ->where('quantidade', '>', 0);
+
+        if ($request->filled('categoria')) {
+            // Coleta o ID da categoria selecionada + IDs de todas as filhas
+            $ids = $categorias
+                ->where('id', $request->categoria)
+                ->merge($categorias->where('id_categoria_pai', $request->categoria))
+                ->pluck('id');
+
+            $query->whereIn('id_categoria', $ids);
+        }
+
+        $produtos = $query->paginate(12);
+
+        return view('cliente.produtos.listar', compact('produtos', 'categorias'));
     }
 
     // Detalhe do produto pelo slug

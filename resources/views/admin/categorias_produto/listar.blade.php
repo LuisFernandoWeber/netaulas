@@ -1,315 +1,129 @@
-{{-- ============================================================
-    resources/views/admin/categorias_produto/listar.blade.php
-    Listagem de categorias de produtos — painel administrador.
-============================================================ --}}
+{{-- resources/views/admin/categorias_produto/listar.blade.php --}}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCurso - Categorias de Produtos</title>
+@extends('admin.layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+@section('title', 'NetCurso — Categorias de Produtos')
 
-    <style>
-        body {
-            background-color: #f4f6f9;
-        }
+@section('content')
 
-        .navbar-admin {
-            background-color: #1a237e;
-        }
+<div class="max-w-7xl mx-auto px-6 py-8">
 
-        .navbar-admin .navbar-brand {
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .navbar-admin .nav-link {
-            color: #c5cae9 !important;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .navbar-admin .nav-link:hover {
-            color: #fff !important;
-        }
-
-        .navbar-admin .nav-link.active {
-            color: #fff !important;
-            border-bottom: 2px solid #7986cb;
-        }
-
-        .btn-logout {
-            color: #ef9a9a;
-            border-color: #ef9a9a;
-        }
-
-        .btn-logout:hover {
-            background-color: #ef9a9a;
-            color: #1a237e;
-        }
-
-        .card-tabela {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-        }
-
-        .table thead th {
-            background-color: #1a237e;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: none;
-        }
-
-        .table tbody tr:nth-child(even) {
-            background-color: #f0f2ff;
-        }
-
-        .table tbody tr:hover {
-            background-color: #e8eaf6;
-        }
-
-        .table tbody td {
-            font-size: 0.88rem;
-            vertical-align: middle;
-        }
-
-        .btn-acao {
-            padding: 3px 7px;
-            font-size: 0.82rem;
-        }
-
-        .badge-pai {
-            background-color: #e8eaf6;
-            color: #1a237e;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-    </style>
-</head>
-
-<body>
-
-    {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-admin sticky-top shadow">
-        <div class="container-fluid px-4">
-
-            <a class="navbar-brand" href="{{ route('admin.admin_pagina') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
-
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarAdmin"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarAdmin">
-
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.usuarios.listar') }}">
-                            <i class="bi bi-people-fill me-1"></i>Usuários
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.cidades.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>Cidades
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-box-seam-fill me-1"></i>Produtos
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('admin.categorias_produto.listar') }}">
-                            <i class="bi bi-diagram-3-fill me-1"></i>Categorias Produtos
-                        </a>
-                    </li>
-
-                </ul>
-
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
-
-                    <li class="nav-item">
-                        <span class="nav-link text-white">
-                            <i class="bi bi-person-circle me-1"></i>
-                            {{ auth()->user()->name }}
-                        </span>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="btn btn-sm btn-outline-light btn-logout" href="/sair">
-                            <i class="bi bi-box-arrow-right me-1"></i>Sair
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
+    {{-- Cabeçalho --}}
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800">Categorias de Produtos</h1>
+            <p class="text-gray-500 mt-1">Gerencie as categorias e subcategorias dos cursos da plataforma.</p>
         </div>
-    </nav>
-    {{-- FIM DA NAVBAR --}}
+        <a href="{{ route('admin.categorias_produto.create') }}"
+           class="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Nova Categoria
+        </a>
+    </div>
 
+    {{-- Alertas --}}
+    @if(session('success'))
+        <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ session('success') }}
+        </div>
+    @endif
 
-    {{-- CONTEÚDO --}}
-    <main class="container-fluid px-4 py-4">
+    @if($errors->any())
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ $errors->first() }}
+        </div>
+    @endif
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
+    {{-- Tabela --}}
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-indigo-900 text-white text-xs uppercase tracking-wide">
+                        <th class="px-4 py-3 text-left font-semibold">#</th>
+                        <th class="px-4 py-3 text-left font-semibold">Categoria</th>
+                        <th class="px-4 py-3 text-left font-semibold">Categoria Pai</th>
+                        <th class="px-4 py-3 text-center font-semibold">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @forelse($categorias as $categoria)
+                        <tr class="hover:bg-indigo-50 transition-colors">
+                            <td class="px-4 py-3 text-gray-400 font-mono">{{ $categoria->id }}</td>
+                            <td class="px-4 py-3 font-medium text-gray-800">{{ $categoria->nome }}</td>
+                            <td class="px-4 py-3">
+                                @if($categoria->categoriaPai)
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">
+                                        {{ $categoria->categoriaPai->nome }}
+                                    </span>
+                                @else
+                                    <span class="text-gray-400 text-xs">Categoria Principal</span>
+                                @endif
+                            </td>
+                            <td class="px-4 py-3 text-center">
+                                <div class="flex items-center justify-center gap-2">
 
-            <h4 class="mb-0 fw-bold text-dark">
-                <i class="bi bi-diagram-3-fill me-2 text-primary"></i>
-                Categorias de Produtos
-            </h4>
+                                    {{-- Editar --}}
+                                    <a href="{{ route('admin.categorias_produto.edit', $categoria->id) }}"
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                        </svg>
+                                        Editar
+                                    </a>
 
-            <a
-                href="{{ route('admin.categorias_produto.create') }}"
-                class="btn btn-primary btn-sm"
-            >
-                <i class="bi bi-plus-circle-fill me-1"></i>Nova Categoria
-            </a>
+                                    {{-- Excluir --}}
+                                    <form action="{{ route('admin.categorias_produto.destroy', $categoria->id) }}"
+                                          method="POST" class="inline"
+                                          onsubmit="return confirm('Excluir a categoria \'{{ addslashes($categoria->nome) }}\'?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-600 hover:bg-red-50 transition-colors">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                            Excluir
+                                        </button>
+                                    </form>
 
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="text-center text-gray-400 py-12">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto mb-2 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                                Nenhuma categoria cadastrada ainda.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
-        {{-- ALERTA SUCESSO --}}
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle-fill me-1"></i>
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
-
-        {{-- ALERTA ERRO --}}
-        @if($errors->any())
-            <div class="alert alert-danger alert-dismissible fade show">
-                <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                {{ $errors->first() }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
-
-        <div class="card card-tabela">
-
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0">
-
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Categoria</th>
-                                <th>Categoria Pai</th>
-                                <th class="text-center">Ações</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            @forelse($categorias as $categoria)
-
-                                <tr>
-
-                                    <td class="text-muted">{{ $categoria->id }}</td>
-
-                                    <td>{{ $categoria->nome }}</td>
-
-                                    <td>
-                                        @if($categoria->categoriaPai)
-                                            <span class="badge-pai">
-                                                {{ $categoria->categoriaPai->nome }}
-                                            </span>
-                                        @else
-                                            <span class="text-muted">Categoria Principal</span>
-                                        @endif
-                                    </td>
-
-                                    <td class="text-center">
-
-                                        {{-- EDITAR --}}
-                                        <a
-                                            href="{{ route('admin.categorias_produto.edit', $categoria->id) }}"
-                                            class="btn btn-outline-primary btn-acao me-1"
-                                            title="Editar"
-                                        >
-                                            <i class="bi bi-pencil-fill"></i>
-                                        </a>
-
-                                        {{-- EXCLUIR --}}
-                                        <form
-                                            action="{{ route('admin.categorias_produto.destroy', $categoria->id) }}"
-                                            method="POST"
-                                            style="display:inline;"
-                                            onsubmit="return confirm('Excluir a categoria {{ addslashes($categoria->nome) }}?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="submit"
-                                                class="btn btn-outline-danger btn-acao"
-                                                title="Excluir"
-                                            >
-                                                <i class="bi bi-trash-fill"></i>
-                                            </button>
-                                        </form>
-
-                                    </td>
-
-                                </tr>
-
-                            @empty
-
-                                <tr>
-                                    <td colspan="4" class="text-center text-muted py-4">
-                                        <i class="bi bi-inbox fs-4 d-block mb-1"></i>
-                                        Nenhuma categoria encontrada.
-                                    </td>
-                                </tr>
-
-                            @endforelse
-
-                        </tbody>
-
-                    </table>
-                </div>
-            </div>
-
-            {{-- PAGINAÇÃO --}}
-            <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-2">
-
-                <small class="text-muted">
-                    Exibindo {{ $categorias->firstItem() ?? 0 }} – {{ $categorias->lastItem() ?? 0 }}
+        {{-- Paginação --}}
+        @if($categorias->hasPages())
+            <div class="px-4 py-3 border-t border-gray-100 flex justify-between items-center flex-wrap gap-2">
+                <p class="text-xs text-gray-500">
+                    Exibindo {{ $categorias->firstItem() ?? 0 }}–{{ $categorias->lastItem() ?? 0 }}
                     de {{ $categorias->total() }} categorias
-                </small>
-
-                {{ $categorias->withQueryString()->links('pagination::bootstrap-5') }}
-
+                </p>
+                {{ $categorias->withQueryString()->links() }}
             </div>
+        @endif
+    </div>
 
-        </div>
+</div>
 
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+@endsection

@@ -9,6 +9,7 @@ use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\FotosProdutoController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VendaController;
 
 Route::get('/dashboard', function () {
@@ -20,9 +21,7 @@ Route::get('/dashboard', function () {
 
 
 // Rota padrão
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Perfil de acesso (gerado automáticamente)
 Route::middleware('auth')->group(function () {
@@ -78,7 +77,7 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
 // Rotas de cliente
 Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.')->group(function () {
     // Pagina principal
-    Route::get('/pagina', fn() => view('cliente.pagina_principal'))->name('pagina_principal');
+    Route::get('/pagina', [HomeController::class, 'index'])->name('pagina_principal');
 
     // Enderecos
     Route::get('/enderecos', [EnderecoController::class, 'list'])->name('enderecos.listar');
@@ -107,9 +106,13 @@ Route::middleware(['auth', 'nivel:Cliente'])->prefix('cliente')->name('cliente.'
     Route::get('/vendas/{id}/sucesso', [VendaController::class, 'sucesso'])->name('vendas.sucesso');
 
 
-    // Minhas compras
+    // Minhas compras - APAGAR ESSA BOSTA
     Route::get('/minhas-compras', [VendaController::class, 'minhasCompras'])->name('vendas.minhas_compras');
     Route::get('/minhas-compras/{id}', [VendaController::class, 'detalheCompra'])->name('vendas.detalhe_compra');
+
+    // Meus Cursos
+    Route::get('/meus-cursos', [VendaController::class, 'meusCursos'])->name('vendas.meus_cursos');
+    Route::get('/meus-cursos/{slug}', [VendaController::class, 'assistirCurso'])->name('vendas.assistir');
 });
 
 

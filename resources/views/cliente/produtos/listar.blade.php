@@ -1,258 +1,143 @@
-{{--
-    ============================================================
-    cliente/produtos/listar.blade.php
-    Vitrine de cursos - estilo YouTube
-    ============================================================
---}}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCurso - Cursos</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        body { background-color: #f4f6f9; }
-        .navbar-cliente { background-color: #1a237e; }
-        .navbar-cliente .navbar-brand { color: #fff; font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
-        .navbar-cliente .nav-link { color: #c5cae9 !important; font-weight: 500; transition: color 0.2s; }
-        .navbar-cliente .nav-link:hover, .navbar-cliente .nav-link.active { color: #fff !important; }
-        .navbar-cliente .nav-link.active { border-bottom: 2px solid #7986cb; }
-        .btn-logout { color: #ef9a9a; border-color: #ef9a9a; }
-        .btn-logout:hover { background-color: #ef9a9a; color: #1a237e; }
-        .badge-carrinho { background-color: #ef5350; color: white; font-size: 0.7rem; padding: 3px 6px; border-radius: 50px; margin-left: 4px; }
+{{-- resources/views/cliente/produtos/listar.blade.php --}}
 
-        /* ======================================================
-           CARD DE CURSO - estilo YouTube
-        ====================================================== */
-        .curso-card {
-            border: none;
-            border-radius: 10px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-        .curso-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(26,35,126,0.13);
-            color: inherit;
-        }
+@extends('cliente.layouts.app')
 
-        /* Thumbnail */
-        .curso-thumb {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%; /* 16:9 */
-            overflow: hidden;
-            background: #e0e0e0;
-        }
-        .curso-thumb img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s;
-        }
-        .curso-card:hover .curso-thumb img { transform: scale(1.04); }
+@section('title', 'NetCurso — Cursos')
 
-        /* Sem foto */
-        .curso-thumb-vazio {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #3949ab, #7986cb);
-            color: white;
-            font-size: 2.5rem;
-        }
+@section('content')
 
-        /* Overlay carrinho ao hover */
-        .curso-thumb .overlay-carrinho {
-            position: absolute;
-            inset: 0;
-            background: rgba(26,35,126,0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.25s;
-        }
-        .curso-card:hover .overlay-carrinho { opacity: 1; }
-        .btn-add-carrinho {
-            background: #fff;
-            color: #1a237e;
-            border: none;
-            border-radius: 50px;
-            padding: 10px 22px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.2s, transform 0.15s;
-            cursor: pointer;
-        }
-        .btn-add-carrinho:hover { background: #e8eaf6; transform: scale(1.05); }
+<div class="max-w-7xl mx-auto px-6 py-8">
 
-        /* Badge categoria */
-        .badge-categoria {
-            background: #e8eaf6;
-            color: #3949ab;
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        /* Infos do card */
-        .curso-info { padding: 12px 14px 14px; }
-        .curso-titulo {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #1a1a2e;
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            margin-bottom: 6px;
-        }
-        .curso-valor {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #1a237e;
-        }
-        .curso-qtd { font-size: 0.78rem; color: #757575; }
-    </style>
-</head>
-<body>
-
-    {{-- NAVBAR --}}
-    <nav class="navbar navbar-expand-lg navbar-cliente sticky-top shadow">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="{{ route('cliente.pagina_principal') }}">
-                <i class="bi bi-play-circle-fill me-2"></i>NetCurso
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCliente">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarCliente">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('cliente.produtos.listar') }}">
-                            <i class="bi bi-shop me-1"></i>Cursos
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-cart-fill me-1"></i>Carrinho
-                            <span class="badge-carrinho">{{ count(session('carrinho', [])) }}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('cliente.enderecos.listar') }}">
-                            <i class="bi bi-geo-alt-fill me-1"></i>Meus Endereços
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            <i class="bi bi-bag-check-fill me-1"></i>Minhas Compras
-                        </a>
-                    </li>
-                </ul>
-                <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item"><span class="nav-link text-white"><i class="bi bi-person-circle me-1"></i>{{ auth()->user()->name }}</span></li>
-                    <li class="nav-item"><a class="btn btn-sm btn-outline-light btn-logout" href="/sair"><i class="bi bi-box-arrow-right me-1"></i>Sair</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container-fluid px-4 py-4">
-
-        {{-- CABEÇALHO --}}
-        <div class="mb-4">
-            <h5 class="fw-bold mb-1"><i class="bi bi-mortarboard-fill me-2 text-primary"></i>Todos os Cursos</h5>
-            <p class="text-muted small mb-0">{{ $produtos->total() }} curso{{ $produtos->total() != 1 ? 's' : '' }} disponível{{ $produtos->total() != 1 ? 'is' : '' }}</p>
+    {{-- Cabeçalho --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Todos os Cursos</h1>
+            <p class="text-sm text-gray-500 mt-1">{{ $produtos->total() }} curso{{ $produtos->total() != 1 ? 's' : '' }} disponível{{ $produtos->total() != 1 ? 'is' : '' }}</p>
         </div>
 
-        @if(session('sucesso'))
-            <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle-fill me-2"></i>{{ session('sucesso') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
-
-        {{-- GRID DE CURSOS --}}
-        @if($produtos->count() > 0)
-            <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5">
-                @foreach($produtos as $produto)
-                    @php
-                        $capa = $produto->fotos->firstWhere('capa', true) ?? $produto->fotos->first();
-                    @endphp
-                    <div class="col">
-                        <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}" class="curso-card">
-
-                            {{-- THUMBNAIL --}}
-                            <div class="curso-thumb">
-                                @if($capa)
-                                    <img src="{{ asset('storage/' . $capa->caminho) }}" alt="{{ $produto->nome }}">
-                                @else
-                                    <div class="curso-thumb-vazio">
-                                        <i class="bi bi-play-circle-fill"></i>
-                                    </div>
-                                @endif
-
-                                {{-- Overlay com botão de carrinho --}}
-                                <div class="overlay-carrinho">
-                                    <form action="{{ route('cliente.carrinho.adicionar', $produto->id) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="btn-add-carrinho">
-                                            <i class="bi bi-cart-plus-fill"></i>
-                                            Adicionar
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-
-                            {{-- INFORMAÇÕES --}}
-                            <div class="curso-info">
-                                @if($produto->categoria)
-                                    <span class="badge-categoria mb-2 d-inline-block">{{ $produto->categoria->nome }}</span>
-                                @endif
-                                <div class="curso-titulo">{{ $produto->nome }}</div>
-                                <div class="d-flex justify-content-between align-items-center mt-2">
-                                    <span class="curso-valor">R$ {{ number_format($produto->valor, 2, ',', '.') }}</span>
-                                    <span class="curso-qtd"><i class="bi bi-people-fill me-1"></i>{{ $produto->quantidade }} vagas</span>
-                                </div>
-                            </div>
-
-                        </a>
-                    </div>
+        {{-- Filtro por categoria --}}
+        <form method="GET" action="{{ route('cliente.produtos.listar') }}" class="flex items-center gap-2">
+            <label for="categoria" class="text-sm font-semibold text-gray-600 whitespace-nowrap">Filtrar por:</label>
+            <select id="categoria" name="categoria"
+                    onchange="this.form.submit()"
+                    class="rounded-xl border border-gray-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-gray-700">
+                <option value="">Todas as categorias</option>
+                @foreach($categorias as $cat)
+                    <option value="{{ $cat->id }}" {{ request('categoria') == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->nome }}
+                    </option>
                 @endforeach
-            </div>
+            </select>
+        </form>
+    </div>
 
-            {{-- PAGINAÇÃO --}}
-            <div class="mt-4 d-flex justify-content-center">
-                {{ $produtos->links() }}
-            </div>
-        @else
-            <div class="text-center py-5">
-                <i class="bi bi-mortarboard fs-1 text-muted d-block mb-3"></i>
-                <h6 class="text-muted">Nenhum curso disponível no momento.</h6>
+    {{-- Flash de sucesso --}}
+    @if(session('sucesso'))
+        <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ session('sucesso') }}
+        </div>
+    @endif
+
+    @if(session('erro'))
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M12 2a10 10 0 110 20A10 10 0 0112 2z" />
+            </svg>
+            {{ session('erro') }}
+        </div>
+    @endif
+
+    {{-- Grid de produtos --}}
+    @if($produtos->count() > 0)
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @foreach($produtos as $produto)
+                @php
+                    $capa = $produto->fotos->firstWhere('capa', true) ?? $produto->fotos->first();
+                @endphp
+
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col group">
+
+                    {{-- Thumbnail --}}
+                    <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}" class="block relative overflow-hidden" style="aspect-ratio: 16/9;">
+                        @if($capa)
+                            <img src="{{ asset('storage/' . $capa->caminho) }}"
+                                 alt="{{ $produto->nome }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        @else
+                            <div class="w-full h-full bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center text-indigo-600 text-2xl font-bold px-4 text-center">
+                                {{ \Illuminate\Support\Str::limit($produto->nome, 20) }}
+                            </div>
+                        @endif
+
+                        {{-- Overlay ao hover --}}
+                        <div class="absolute inset-0 bg-indigo-900/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span class="bg-white text-indigo-700 text-xs font-bold px-4 py-2 rounded-full shadow">
+                                Ver Curso →
+                            </span>
+                        </div>
+                    </a>
+
+                    <div class="p-4 flex flex-col flex-1">
+
+                        @if($produto->categoria)
+                            <span class="inline-block bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-medium w-fit mb-2">
+                                {{ $produto->categoria->nome }}
+                            </span>
+                        @endif
+
+                        <h3 class="font-bold text-gray-800 text-sm leading-snug flex-1">
+                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}" class="hover:text-indigo-700 transition-colors">
+                                {{ $produto->nome }}
+                            </a>
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-100">
+                            <span class="font-extrabold text-base text-gray-900">
+                                R$ {{ number_format($produto->valor, 2, ',', '.') }}
+                            </span>
+
+                            <form action="{{ route('cliente.carrinho.adicionar', $produto->id) }}" method="POST">
+                                @csrf
+                                <button type="submit"
+                                        class="inline-flex items-center gap-1.5 bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                    Adicionar
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Paginação --}}
+        @if($produtos->hasPages())
+            <div class="mt-8 flex justify-between items-center flex-wrap gap-2">
+                <p class="text-xs text-gray-500">
+                    Exibindo {{ $produtos->firstItem() }}–{{ $produtos->lastItem() }} de {{ $produtos->total() }} cursos
+                </p>
+                {{ $produtos->withQueryString()->links() }}
             </div>
         @endif
 
-    </main>
+    @else
+        <div class="bg-white rounded-2xl shadow-md p-12 text-center text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <p class="font-medium">Nenhum curso encontrado.</p>
+            @if(request('categoria'))
+                <a href="{{ route('cliente.produtos.listar') }}" class="text-indigo-600 text-sm mt-2 inline-block hover:underline">Limpar filtro</a>
+            @endif
+        </div>
+    @endif
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</div>
+
+@endsection
