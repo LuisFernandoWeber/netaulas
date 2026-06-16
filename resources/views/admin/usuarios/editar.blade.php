@@ -1,5 +1,3 @@
-{{-- resources/views/admin/usuarios/editar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Editar Usuário')
@@ -8,7 +6,7 @@
 
 <div class="max-w-4xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex items-center gap-3 mb-6">
         <a href="{{ route('admin.usuarios.listar') }}"
            class="text-gray-400 hover:text-indigo-600 transition-colors">
@@ -22,7 +20,7 @@
         </div>
     </div>
 
-    {{-- Alerta de sucesso --}}
+    <!-- Alertas -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -32,7 +30,7 @@
         </div>
     @endif
 
-    {{-- Card do formulário --}}
+    <!-- Formulário -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
 
         <div class="bg-indigo-900 px-6 py-4">
@@ -49,12 +47,12 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Dados Pessoais --}}
+                <!-- Dados Pessoais -->
                 <div>
                     <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-4">Dados Pessoais</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                        {{-- Nome --}}
+                        <!-- Nome -->
                         <div>
                             <label for="name" class="block text-sm font-semibold text-gray-700 mb-1">Nome Completo</label>
                             <input type="text" id="name" name="name" value="{{ old('name', $usuario->name) }}" required autofocus
@@ -62,7 +60,7 @@
                             @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- CPF --}}
+                        <!-- CPF -->
                         <div>
                             <label for="cpf" class="block text-sm font-semibold text-gray-700 mb-1">CPF</label>
                             <input type="text" id="cpf" name="cpf" value="{{ old('cpf', $usuario->cpf) }}" required
@@ -70,7 +68,7 @@
                             @error('cpf') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- RG --}}
+                        <!-- RG -->
                         <div>
                             <label for="rg" class="block text-sm font-semibold text-gray-700 mb-1">RG <span class="text-gray-400 font-normal">(opcional)</span></label>
                             <input type="text" id="rg" name="rg" value="{{ old('rg', $usuario->rg) }}"
@@ -78,7 +76,7 @@
                             @error('rg') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Data de Nascimento --}}
+                        <!-- Data de Nascimento -->
                         <div>
                             <label for="data_nascimento" class="block text-sm font-semibold text-gray-700 mb-1">Data de Nascimento</label>
                             <input type="date" id="data_nascimento" name="data_nascimento" value="{{ old('data_nascimento', $usuario->data_nascimento) }}" required
@@ -86,7 +84,7 @@
                             @error('data_nascimento') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Telefone --}}
+                        <!-- Tel -->
                         <div>
                             <label for="telefone" class="block text-sm font-semibold text-gray-700 mb-1">Telefone <span class="text-gray-400 font-normal">(opcional)</span></label>
                             <input type="text" id="telefone" name="telefone" value="{{ old('telefone', $usuario->telefone) }}"
@@ -94,7 +92,7 @@
                             @error('telefone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Nível de Acesso --}}
+                        <!-- Nível de Acesso -->
                         <div>
                             <label for="id_nivel_acesso" class="block text-sm font-semibold text-gray-700 mb-1">Nível de Acesso</label>
                             <select id="id_nivel_acesso" name="id_nivel_acesso" required
@@ -113,12 +111,12 @@
                     </div>
                 </div>
 
-                {{-- Dados de Acesso --}}
+                <!-- Dados para Acesso -->
                 <div class="border-t border-gray-100 pt-6">
                     <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-4">Dados de Acesso</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                        {{-- Email --}}
+                        <!-- Email -->
                         <div class="md:col-span-2 md:w-1/2">
                             <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
                             <input type="email" id="email" name="email" value="{{ old('email', $usuario->email) }}" required
@@ -126,7 +124,7 @@
                             @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Nova Senha --}}
+                        <!-- Nova Senha -->
                         <div>
                             <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">
                                 Nova Senha <span class="text-gray-400 font-normal">(opcional)</span>
@@ -137,7 +135,7 @@
                             @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Confirmar Nova Senha --}}
+                        <!-- Confirmar Nova Senha -->
                         <div>
                             <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-1">Confirmar Nova Senha</label>
                             <input type="password" id="password_confirmation" name="password_confirmation"
@@ -148,7 +146,7 @@
                     </div>
                 </div>
 
-                {{-- Botões --}}
+                <!-- Botões -->
                 <div class="flex justify-end gap-3 pt-2">
                     <a href="{{ route('admin.usuarios.listar') }}"
                        class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">

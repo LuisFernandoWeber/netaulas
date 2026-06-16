@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/produtos/detalhes.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — ' . $produto->nome)
@@ -8,9 +6,8 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Breadcrumb --}}
     <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
-        <a href="{{ route('cliente.produtos.listar') }}" class="hover:text-indigo-600 transition-colors">Cursos</a>
+        <a href="{{ route('produtos.listar.publico') }}" class="hover:text-indigo-600 transition-colors">Cursos</a>
         @if($produto->categoria)
             <span class="text-gray-300">/</span>
             <span>{{ $produto->categoria->nome }}</span>
@@ -19,7 +16,6 @@
         <span class="text-gray-800 font-medium truncate max-w-xs">{{ $produto->nome }}</span>
     </nav>
 
-    {{-- Flash --}}
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -40,10 +36,10 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-        {{-- COLUNA PRINCIPAL --}}
+        <!-- Espaço 1 -->
         <div class="lg:col-span-2 space-y-6">
 
-            {{-- Foto principal --}}
+            <!-- Fotos -->
             @php
                 $capa = $produto->fotos->firstWhere('capa', true) ?? $produto->fotos->first();
             @endphp
@@ -77,7 +73,7 @@
                 @endif
             </div>
 
-            {{-- Título e categoria --}}
+            <!-- Informações -->
             <div>
                 @if($produto->categoria)
                     <span class="inline-block bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-medium mb-3">
@@ -87,7 +83,7 @@
                 <h1 class="text-2xl font-bold text-gray-800 leading-snug">{{ $produto->nome }}</h1>
             </div>
 
-            {{-- Descrição --}}
+            <!-- Descrição -->
             <div class="bg-white rounded-2xl shadow-md p-6">
                 <h2 class="font-bold text-gray-800 text-base mb-3 flex items-center gap-2">
                     <span class="w-1 h-4 bg-indigo-600 rounded-full inline-block"></span>
@@ -96,7 +92,7 @@
                 <p class="text-gray-600 leading-relaxed text-sm">{{ $produto->descricao }}</p>
             </div>
 
-            {{-- O que você vai aprender (decorativo) --}}
+            <!-- O que você vai aprender (ILUSTRATIVO) -->
             <div class="bg-white rounded-2xl shadow-md p-6">
                 <h2 class="font-bold text-gray-800 text-base mb-4 flex items-center gap-2">
                     <span class="w-1 h-4 bg-indigo-600 rounded-full inline-block"></span>
@@ -161,16 +157,16 @@
 
                 {{-- Ir para checkout direto --}}
                 <a href="{{ route('cliente.vendas.checkout') }}"
-                   class="w-full border-2 border-indigo-600 text-indigo-700 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2 text-sm">
+                   class="w-full border-2 border-indigo-400 text-indigo-500 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2 text-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    Ir para o Checkout
+                    Ir para o Carinho
                 </a>
 
                 <hr class="my-4 border-gray-100">
 
-                <a href="{{ route('cliente.produtos.listar') }}"
+                <a href="{{ route('produtos.listar.publico') }}"
                    class="flex items-center gap-1 text-sm text-gray-400 hover:text-indigo-600 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />

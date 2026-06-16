@@ -1,5 +1,3 @@
-{{-- resources/views/admin/cidades/listar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Gerenciamento de Cidades')
@@ -8,7 +6,7 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
         <div>
             <h1 class="text-3xl font-bold text-gray-800">Gerenciamento de Cidades</h1>
@@ -23,7 +21,7 @@
         </a>
     </div>
 
-    {{-- Alertas --}}
+    <!-- Alertas -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -42,7 +40,7 @@
         </div>
     @endif
 
-    {{-- Tabela --}}
+    <!-- Tabela -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
@@ -69,7 +67,7 @@
                             <td class="px-4 py-3 text-center">
                                 <div class="flex items-center justify-center gap-2">
 
-                                    {{-- Editar --}}
+                                    <!-- Editar -->
                                     <a href="{{ route('admin.cidades.editar', $cidade->id) }}"
                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition-colors">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -78,7 +76,7 @@
                                         Editar
                                     </a>
 
-                                    {{-- Excluir --}}
+                                    <!-- Excluir -->
                                     <form action="{{ route('admin.cidades.destroy', $cidade->id) }}"
                                           method="POST"
                                           onsubmit="return confirm('Deseja realmente excluir a cidade \'{{ addslashes($cidade->nome) }}\'?')">
@@ -111,7 +109,6 @@
             </table>
         </div>
 
-        {{-- Paginação --}}
         @if($cidades->hasPages())
             <div class="px-4 py-3 border-t border-gray-100 flex justify-between items-center flex-wrap gap-2">
                 <p class="text-xs text-gray-500">

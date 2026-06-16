@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/produtos/listar.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Cursos')
@@ -8,15 +6,15 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Todos os Cursos</h1>
             <p class="text-sm text-gray-500 mt-1">{{ $produtos->total() }} curso{{ $produtos->total() != 1 ? 's' : '' }} disponível{{ $produtos->total() != 1 ? 'is' : '' }}</p>
         </div>
 
-        {{-- Filtro por categoria --}}
-        <form method="GET" action="{{ route('cliente.produtos.listar') }}" class="flex items-center gap-2">
+        <!-- Filtro por categoria -->
+        <form method="GET" action="{{ route('produtos.listar.publico') }}" class="flex items-center gap-2">
             <label for="categoria" class="text-sm font-semibold text-gray-600 whitespace-nowrap">Filtrar por:</label>
             <select id="categoria" name="categoria"
                     onchange="this.form.submit()"
@@ -31,7 +29,7 @@
         </form>
     </div>
 
-    {{-- Flash de sucesso --}}
+    <!-- Alerta -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -50,7 +48,7 @@
         </div>
     @endif
 
-    {{-- Grid de produtos --}}
+    <!-- Grid de produtos -->
     @if($produtos->count() > 0)
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach($produtos as $produto)
@@ -61,7 +59,7 @@
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col group">
 
                     {{-- Thumbnail --}}
-                    <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}" class="block relative overflow-hidden" style="aspect-ratio: 16/9;">
+                    <a href="{{ route('produtos.detalhes.publico', $produto->slug) }}" class="block relative overflow-hidden" style="aspect-ratio: 16/9;">
                         @if($capa)
                             <img src="{{ asset('storage/' . $capa->caminho) }}"
                                  alt="{{ $produto->nome }}"
@@ -89,7 +87,7 @@
                         @endif
 
                         <h3 class="font-bold text-gray-800 text-sm leading-snug flex-1">
-                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}" class="hover:text-indigo-700 transition-colors">
+                            <a href="{{ route('produtos.listar.publico', $produto->slug) }}" class="hover:text-indigo-700 transition-colors">
                                 {{ $produto->nome }}
                             </a>
                         </h3>
@@ -116,7 +114,6 @@
             @endforeach
         </div>
 
-        {{-- Paginação --}}
         @if($produtos->hasPages())
             <div class="mt-8 flex justify-between items-center flex-wrap gap-2">
                 <p class="text-xs text-gray-500">
@@ -133,7 +130,7 @@
             </svg>
             <p class="font-medium">Nenhum curso encontrado.</p>
             @if(request('categoria'))
-                <a href="{{ route('cliente.produtos.listar') }}" class="text-indigo-600 text-sm mt-2 inline-block hover:underline">Limpar filtro</a>
+                <a href="{{ route('produtos.listar.publico') }}" class="text-indigo-600 text-sm mt-2 inline-block hover:underline">Limpar filtro</a>
             @endif
         </div>
     @endif

@@ -1,5 +1,3 @@
-{{-- resources/views/admin/produtos/editar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Editar Produto')
@@ -8,7 +6,7 @@
 
 <div class="max-w-4xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    {{-- Titulo --}}
     <div class="flex items-center gap-3 mb-6">
         <a href="{{ route('admin.produtos.listar') }}"
            class="text-gray-400 hover:text-indigo-600 transition-colors">
