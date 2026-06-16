@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/vendas/checkout.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Finalizar Compra')

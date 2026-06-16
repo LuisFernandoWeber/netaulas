@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/vendas/sucesso.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Compra Realizada!')

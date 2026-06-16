@@ -1,5 +1,3 @@
-{{-- resources/views/admin/layouts/app.blade.php --}}
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,6 +24,16 @@
     </style>
 
     @stack('head')
+
+     <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8C8MEP3NS"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-F8C8MEP3NS');
+        </script>
 </head>
 
 <body class="bg-gray-100 min-h-screen text-gray-900">

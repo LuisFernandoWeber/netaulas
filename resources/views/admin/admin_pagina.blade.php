@@ -6,54 +6,52 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 rounded-2xl p-8 mb-8 text-white shadow-lg">
         <h1 class="text-4xl font-bold">
             Painel Administrativo
         </h1>
 
         <p class="text-indigo-100 mt-2">
-            Gerencie usuários, categorias, cursos, fotos e cidades da plataforma NetCurso.
+            Gerencie usuários, categorias, cursos e cidades da plataforma NetCurso.
         </p>
     </div>
 
-    {{-- Cards de resumo --}}
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-indigo-600">
             <p class="text-gray-500 text-sm">Usuários cadastrados</p>
             <h2 class="text-4xl font-bold text-indigo-700 mt-2">
-                {{ $totalUsuarios ?? 0 }}
+                {{ $totalUsuarios ?? 5 }}
             </h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-purple-600">
             <p class="text-gray-500 text-sm">Categorias cadastradas</p>
             <h2 class="text-4xl font-bold text-purple-600 mt-2">
-                {{ $totalCategorias ?? 0 }}
+                {{ $totalCategorias ?? 3 }}
             </h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-green-600">
             <p class="text-gray-500 text-sm">Cursos disponíveis</p>
             <h2 class="text-4xl font-bold text-green-600 mt-2">
-                {{ $totalCursos ?? 0 }}
+                {{ $totalCursos ?? 3 }}
             </h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-orange-500">
             <p class="text-gray-500 text-sm">Cidades cadastradas</p>
             <h2 class="text-4xl font-bold text-orange-500 mt-2">
-                {{ $totalCidades ?? 0 }}
+                {{ $totalCidades ?? 2 }}
             </h2>
         </div>
 
     </div>
 
-    {{-- Área principal --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        {{-- Gerenciamento --}}
+        <!-- Gerenciamento -->
         <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-6">
 
             <h2 class="text-2xl font-bold text-gray-800 mb-2">
@@ -114,7 +112,6 @@
 
         </div>
 
-        {{-- Ações rápidas --}}
         <div class="bg-white rounded-2xl shadow-md p-6">
 
             <h2 class="text-2xl font-bold text-gray-800 mb-2">
@@ -163,7 +160,6 @@
 
     </div>
 
-    {{-- Observação --}}
     <div class="bg-white rounded-2xl shadow-md p-6 mt-8">
         <h2 class="text-xl font-bold text-gray-800 mb-3">
             Estrutura do Sistema
