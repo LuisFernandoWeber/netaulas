@@ -1,5 +1,3 @@
-{{-- resources/views/admin/produtos/listar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Produtos')
@@ -8,7 +6,7 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    {{-- Titulo --}}
     <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
         <div>
             <h1 class="text-3xl font-bold text-gray-800">Produtos</h1>

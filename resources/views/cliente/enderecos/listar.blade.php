@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/enderecos/listar.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Meus Endereços')
@@ -8,7 +6,7 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -27,7 +25,7 @@
         </a>
     </div>
 
-    {{-- Alerta de sucesso --}}
+    <!-- Alertas -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -37,7 +35,7 @@
         </div>
     @endif
 
-    {{-- Tabela --}}
+    <!-- Tabela -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
@@ -113,7 +111,6 @@
             </table>
         </div>
 
-        {{-- Paginação --}}
         @if($enderecos->hasPages())
             <div class="px-4 py-3 border-t border-gray-100 flex justify-between items-center flex-wrap gap-2">
                 <p class="text-xs text-gray-500">

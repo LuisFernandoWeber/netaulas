@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/carrinho/index.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Meu Carrinho')
@@ -8,7 +6,7 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Parte Superior -->
     <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -16,7 +14,7 @@
         Meu Carrinho
     </h1>
 
-    {{-- Alertas --}}
+    <!-- Alertas -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -35,16 +33,17 @@
         </div>
     @endif
 
+    <!-- Listar os produtos apenas em casos em que tenha algo no carrinho -->
     @if(count($carrinho) > 0)
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-            {{-- LISTA DE ITENS --}}
+            <!-- LISTA DE ITENS -->
             <div class="lg:col-span-2 space-y-3">
 
                 @foreach($carrinho as $id => $item)
                     <div class="bg-white rounded-2xl shadow-md p-4 flex items-center gap-4">
 
-                        {{-- Thumbnail --}}
+                        <!-- Capa Curso -->
                         @if($item['capa'])
                             <img src="{{ asset('storage/' . $item['capa']) }}"
                                  alt="{{ $item['nome'] }}"
@@ -57,9 +56,9 @@
                             </div>
                         @endif
 
-                        {{-- Infos --}}
+                        <!-- Informação Curso -->
                         <div class="flex-1 min-w-0">
-                            <a href="{{ route('cliente.produtos.detalhes', $item['slug']) }}"
+                            <a href="{{ route('produtos.detalhes.publico', $item['slug']) }}"
                                class="font-semibold text-gray-800 hover:text-indigo-700 transition-colors text-sm leading-snug line-clamp-2">
                                 {{ $item['nome'] }}
                             </a>
@@ -69,14 +68,14 @@
                             <p class="text-xs text-gray-400">Estoque: {{ $item['estoque'] }}</p>
                         </div>
 
-                        {{-- Subtotal --}}
+                        <!-- Subtotal -->
                         <div class="text-right shrink-0 min-w-[80px]">
                             <span class="font-extrabold text-gray-900 text-sm">
-                                R$ {{ number_format($item['preco'] * $item['quantidade'], 2, ',', '.') }}
+                                R$ {{ number_format($item['preco'] * $item['quantidade'], 2, ',', '.') }} <!-- Para não dar divergência no valor final (Na atividade especifica quantidade) -->
                             </span>
                         </div>
 
-                        {{-- Remover --}}
+                        <!-- Lixeira -->
                         <form action="{{ route('cliente.carrinho.remover', $id) }}" method="POST"
                               onsubmit="return confirm('Remover este item?')" class="shrink-0">
                             @csrf
@@ -93,7 +92,7 @@
                     </div>
                 @endforeach
 
-                {{-- Esvaziar carrinho --}}
+                <!-- Botão Esvaziar carrinho -->
                 <form action="{{ route('cliente.carrinho.limpar') }}" method="POST"
                       onsubmit="return confirm('Deseja esvaziar o carrinho?')">
                     @csrf
@@ -109,7 +108,7 @@
 
             </div>
 
-            {{-- RESUMO DO PEDIDO --}}
+            <!-- RESUMO DO PEDIDO -->
             <div class="lg:col-span-1">
                 <div class="bg-white rounded-2xl shadow-md p-6 sticky top-20">
 
@@ -117,7 +116,7 @@
 
                     <div class="flex justify-between text-sm text-gray-500 mb-2">
                         <span>Subtotal ({{ collect($carrinho)->sum('quantidade') }} item{{ collect($carrinho)->sum('quantidade') != 1 ? 's' : '' }})</span>
-                        <span>R$ {{ number_format($total, 2, ',', '.') }}</span>
+                        <span>R$ {{ number_format($total, 2, ',', '.') }}</span> 
                     </div>
 
                     <hr class="my-3 border-gray-100">
@@ -135,7 +134,7 @@
                         Finalizar Compra
                     </a>
 
-                    <a href="{{ route('cliente.produtos.listar') }}"
+                    <a href="{{ route('produtos.listar.publico') }}"
                        class="w-full border border-gray-300 text-gray-600 py-2.5 rounded-xl font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 text-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -149,13 +148,13 @@
         </div>
 
     @else
-        {{-- Carrinho vazio --}}
+        <!-- Caso o Carrinho estiver vazio -->
         <div class="bg-white rounded-2xl shadow-md p-12 text-center text-gray-400">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 mx-auto mb-4 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
             <p class="font-semibold text-gray-500 mb-4">Seu carrinho está vazio.</p>
-            <a href="{{ route('cliente.produtos.listar') }}"
+            <a href="{{ route('produtos.listar.publico') }}"
                class="inline-flex items-center gap-2 bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />

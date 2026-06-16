@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/vendas/detalhe_compra.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Pedido #' . str_pad($venda->id, 6, '0', STR_PAD_LEFT))

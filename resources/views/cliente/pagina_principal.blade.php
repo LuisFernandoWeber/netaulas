@@ -4,7 +4,6 @@
 
 @section('content')
 
-    {{-- ===== HERO ===== --}}
     <section class="max-w-7xl mx-auto px-6 py-8">
         <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 rounded-2xl overflow-hidden shadow-lg">
             <div class="grid grid-cols-1 md:grid-cols-2 items-center">
@@ -35,13 +34,12 @@
     </section>
 
     
-    {{-- ===== CATEGORIAS POPULARES ===== --}}
     <section class="max-w-7xl mx-auto px-6 py-8">
         <h2 class="text-3xl font-bold text-gray-800 mb-8">Categorias Populares</h2>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
             @forelse($categorias->take(4) as $categoria)
-                <a href="#"
+                <a href="{{ route('produtos.listar.publico') }}"
                    class="bg-white rounded-2xl shadow-md p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-200">
                     <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
                         📚
@@ -59,12 +57,11 @@
         </div>
     </section>
 
-    {{-- ===== CURSOS EM DESTAQUE ===== --}}
     <section id="cursos" class="max-w-7xl mx-auto px-6 py-10">
 
         <div class="flex justify-between items-center mb-8">
             <h2 class="text-3xl font-bold text-gray-800">Cursos em Destaque</h2>
-            <a href="{{ route('cliente.produtos.listar') }}"
+            <a href="{{ route('produtos.listar.publico') }}"
                class="text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
                 Ver todos →
             </a>
@@ -107,7 +104,7 @@
                             <span class="font-extrabold text-lg text-gray-900">
                                 R$ {{ number_format($produto->valor, 2, ',', '.') }}
                             </span>
-                            <a href="{{ route('cliente.produtos.detalhes', $produto->slug) }}"
+                            <a href="{{ route('produtos.detalhes.publico', $produto->slug) }}"
                                class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors">
                                 Ver Curso
                             </a>

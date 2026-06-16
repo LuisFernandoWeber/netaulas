@@ -1,5 +1,3 @@
-{{-- resources/views/admin/usuarios/listar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Gerenciamento de Usuários')
@@ -8,7 +6,7 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    {{-- Titulo --}}
     <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
         <div>
             <h1 class="text-3xl font-bold text-gray-800">Gerenciamento de Usuários</h1>
@@ -128,7 +126,6 @@
             </table>
         </div>
 
-        {{-- Paginação --}}
         @if($usuarios->hasPages())
             <div class="px-4 py-3 border-t border-gray-100 flex justify-between items-center flex-wrap gap-2">
                 <p class="text-xs text-gray-500">

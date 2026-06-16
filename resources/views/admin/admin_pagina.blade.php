@@ -1,5 +1,3 @@
-{{-- resources/views/admin/admin_pagina.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Painel Administrativo')
@@ -8,108 +6,170 @@
 
 <div class="max-w-7xl mx-auto px-6 py-8">
 
-    {{-- Boas-vindas --}}
-    <div class="mb-8">
-        <h1 class="text-4xl font-bold text-gray-800">Painel Administrativo</h1>
-        <p class="text-gray-500 mt-2">
+    <!-- Titulo -->
+    <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 rounded-2xl p-8 mb-8 text-white shadow-lg">
+        <h1 class="text-4xl font-bold">
+            Painel Administrativo
+        </h1>
+
+        <p class="text-indigo-100 mt-2">
             Gerencie usuários, categorias, cursos e cidades da plataforma NetCurso.
         </p>
     </div>
 
-    {{-- Cards de estatísticas --}}
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
 
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
-            <div class="flex justify-between items-center">
-                <div>
-                    <p class="text-gray-500 text-sm">Usuários</p>
-                    <h2 class="text-4xl font-bold text-indigo-700 mt-2">{{ $totalUsuarios ?? 0 }}</h2>
-                    <p class="text-gray-400 text-sm mt-2">cadastrados</p>
-                </div>
-                <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-2xl">👥</div>
-            </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-indigo-600">
+            <p class="text-gray-500 text-sm">Usuários cadastrados</p>
+            <h2 class="text-4xl font-bold text-indigo-700 mt-2">
+                {{ $totalUsuarios ?? 5 }}
+            </h2>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
-            <div class="flex justify-between items-center">
-                <div>
-                    <p class="text-gray-500 text-sm">Categorias</p>
-                    <h2 class="text-4xl font-bold text-purple-600 mt-2">{{ $totalCategorias ?? 0 }}</h2>
-                    <p class="text-gray-400 text-sm mt-2">cadastradas</p>
-                </div>
-                <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-2xl">🗂️</div>
-            </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-purple-600">
+            <p class="text-gray-500 text-sm">Categorias cadastradas</p>
+            <h2 class="text-4xl font-bold text-purple-600 mt-2">
+                {{ $totalCategorias ?? 3 }}
+            </h2>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
-            <div class="flex justify-between items-center">
-                <div>
-                    <p class="text-gray-500 text-sm">Cursos</p>
-                    <h2 class="text-4xl font-bold text-green-600 mt-2">{{ $totalCursos ?? 0 }}</h2>
-                    <p class="text-gray-400 text-sm mt-2">disponíveis</p>
-                </div>
-                <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl">📚</div>
-            </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-green-600">
+            <p class="text-gray-500 text-sm">Cursos disponíveis</p>
+            <h2 class="text-4xl font-bold text-green-600 mt-2">
+                {{ $totalCursos ?? 3 }}
+            </h2>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
-            <div class="flex justify-between items-center">
-                <div>
-                    <p class="text-gray-500 text-sm">Cidades</p>
-                    <h2 class="text-4xl font-bold text-orange-500 mt-2">{{ $totalCidades ?? 0 }}</h2>
-                    <p class="text-gray-400 text-sm mt-2">cadastradas</p>
-                </div>
-                <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-2xl">📍</div>
-            </div>
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-orange-500">
+            <p class="text-gray-500 text-sm">Cidades cadastradas</p>
+            <h2 class="text-4xl font-bold text-orange-500 mt-2">
+                {{ $totalCidades ?? 2 }}
+            </h2>
         </div>
 
     </div>
 
-    {{-- Acesso rápido --}}
-    <div class="mb-8">
-        <h2 class="text-2xl font-bold text-gray-800 mb-4">Acesso Rápido</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Gerenciamento -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-6">
 
-            <a href="{{ route('admin.usuarios.listar') }}"
-               class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
-                <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center text-xl mb-4">👥</div>
-                <h3 class="text-lg font-semibold text-gray-800">Gerenciar Usuários</h3>
-                <p class="text-gray-500 mt-2 text-sm">Cadastre, edite e remova usuários da plataforma.</p>
-            </a>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                Gerenciamento
+            </h2>
 
-            <a href="{{ route('admin.categorias_produto.listar') }}"
-               class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
-                <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-xl mb-4">🗂️</div>
-                <h3 class="text-lg font-semibold text-gray-800">Gerenciar Categorias</h3>
-                <p class="text-gray-500 mt-2 text-sm">Organize categorias principais e subcategorias dos cursos.</p>
-            </a>
+            <p class="text-gray-500 mb-6">
+                Acesse rapidamente os módulos administrativos do sistema.
+            </p>
 
-            <a href="{{ route('admin.produtos.listar') }}"
-               class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
-                <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl mb-4">📚</div>
-                <h3 class="text-lg font-semibold text-gray-800">Gerenciar Cursos</h3>
-                <p class="text-gray-500 mt-2 text-sm">Crie cursos, edite informações e gerencie fotos na edição.</p>
-            </a>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-            <a href="{{ route('admin.cidades.listar') }}"
-               class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl hover:-translate-y-1 transition">
-                <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-xl mb-4">📍</div>
-                <h3 class="text-lg font-semibold text-gray-800">Gerenciar Cidades</h3>
-                <p class="text-gray-500 mt-2 text-sm">Administre as cidades de atuação cadastradas.</p>
-            </a>
+                <a href="{{ route('admin.usuarios.listar') }}"
+                   class="group rounded-2xl border border-gray-200 p-5 hover:border-indigo-400 hover:bg-indigo-50 transition">
+                    <div class="text-3xl mb-3">👥</div>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-indigo-700">
+                        Usuários
+                    </h3>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Cadastre, edite e remova usuários da plataforma.
+                    </p>
+                </a>
+
+                <a href="{{ route('admin.categorias_produto.listar') }}"
+                   class="group rounded-2xl border border-gray-200 p-5 hover:border-purple-400 hover:bg-purple-50 transition">
+                    <div class="text-3xl mb-3">🗂️</div>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-purple-700">
+                        Categorias
+                    </h3>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Organize categorias principais e subcategorias.
+                    </p>
+                </a>
+
+                <a href="{{ route('admin.produtos.listar') }}"
+                   class="group rounded-2xl border border-gray-200 p-5 hover:border-green-400 hover:bg-green-50 transition">
+                    <div class="text-3xl mb-3">📚</div>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-green-700">
+                        Cursos
+                    </h3>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Crie cursos, edite informações e gerencie fotos.
+                    </p>
+                </a>
+
+                <a href="{{ route('admin.cidades.listar') }}"
+                   class="group rounded-2xl border border-gray-200 p-5 hover:border-orange-400 hover:bg-orange-50 transition">
+                    <div class="text-3xl mb-3">📍</div>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-orange-600">
+                        Cidades
+                    </h3>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Administre as cidades disponíveis no sistema.
+                    </p>
+                </a>
+
+            </div>
 
         </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                Ações Rápidas
+            </h2>
+
+            <p class="text-gray-500 mb-6">
+                Atalhos para cadastros frequentes.
+            </p>
+
+            <div class="space-y-3">
+
+                <a href="{{ route('admin.produtos.create') }}"
+                   class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 hover:bg-green-50 hover:border-green-300 transition">
+                    <span class="font-semibold text-gray-700">Criar curso</span>
+                    <span>→</span>
+                </a>
+
+                <a href="{{ route('admin.categorias_produto.create') }}"
+                   class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 hover:bg-purple-50 hover:border-purple-300 transition">
+                    <span class="font-semibold text-gray-700">Criar categoria</span>
+                    <span>→</span>
+                </a>
+
+                <a href="{{ route('admin.usuarios.create') }}"
+                   class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition">
+                    <span class="font-semibold text-gray-700">Criar usuário</span>
+                    <span>→</span>
+                </a>
+
+                <a href="{{ route('admin.cidades.create') }}"
+                   class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 hover:bg-orange-50 hover:border-orange-300 transition">
+                    <span class="font-semibold text-gray-700">Criar cidade</span>
+                    <span>→</span>
+                </a>
+
+                <a href="{{ route('home') }}"
+                   class="flex items-center justify-between rounded-xl border border-gray-200 px-4 py-3 hover:bg-gray-50 transition">
+                    <span class="font-semibold text-gray-700">Ver loja</span>
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
 
-    {{-- Sobre o sistema --}}
-    <div class="bg-white rounded-2xl shadow-lg p-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Sobre a Plataforma</h2>
+    <div class="bg-white rounded-2xl shadow-md p-6 mt-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-3">
+            Estrutura do Sistema
+        </h2>
+
         <p class="text-gray-600 leading-relaxed">
-            A NetCurso é uma plataforma de cursos online desenvolvida como projeto acadêmico.
-            O sistema permite o gerenciamento de usuários, categorias, cursos, fotos de produtos
-            e localidades. As fotos dos cursos devem ser enviadas por upload dentro da edição
-            de cada curso, respeitando o limite máximo de 5 imagens por curso.
+            O painel administrativo concentra os recursos disponíveis apenas para administradores:
+            gerenciamento de usuários, categorias, cursos, fotos dos cursos e cidades de atuação.
+            Já funcionalidades como carrinho, endereços, compras e acesso aos cursos adquiridos
+            pertencem à área do cliente.
         </p>
     </div>
 

@@ -1,5 +1,3 @@
-{{-- resources/views/admin/categorias_produto/editar.blade.php --}}
-
 @extends('admin.layouts.app')
 
 @section('title', 'NetCurso — Editar Categoria de Produto')
@@ -8,7 +6,7 @@
 
 <div class="max-w-4xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex items-center gap-3 mb-6">
         <a href="{{ route('admin.categorias_produto.listar') }}"
            class="text-gray-400 hover:text-indigo-600 transition-colors">
@@ -22,7 +20,7 @@
         </div>
     </div>
 
-    {{-- Erros --}}
+    <!-- Alertas -->
     @if($errors->any())
         <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -32,7 +30,7 @@
         </div>
     @endif
 
-    {{-- Card do formulário --}}
+    <!-- Formulário -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
 
         <div class="bg-indigo-900 px-6 py-4">
@@ -49,7 +47,7 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Nome --}}
+                <!-- Nome -->
                 <div>
                     <label for="nome" class="block text-sm font-semibold text-gray-700 mb-1">
                         Nome da Categoria <span class="text-red-500">*</span>
@@ -61,7 +59,7 @@
                     @error('nome') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Categoria Pai --}}
+                <!-- Categoria Pai -->
                 <div>
                     <label for="id_categoria_pai" class="block text-sm font-semibold text-gray-700 mb-1">
                         Categoria Pai
@@ -80,7 +78,7 @@
                     @error('id_categoria_pai') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Botões --}}
+                <!-- Botões -->
                 <div class="flex justify-end gap-3 pt-2">
                     <a href="{{ route('admin.categorias_produto.listar') }}"
                        class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">

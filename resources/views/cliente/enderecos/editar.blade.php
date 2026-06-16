@@ -1,5 +1,3 @@
-{{-- resources/views/cliente/enderecos/editar.blade.php --}}
-
 @extends('cliente.layouts.app')
 
 @section('title', 'NetCurso — Editar Endereço')
@@ -8,7 +6,7 @@
 
 <div class="max-w-2xl mx-auto px-6 py-8">
 
-    {{-- Cabeçalho --}}
+    <!-- Titulo -->
     <div class="flex items-center gap-3 mb-6">
         <a href="{{ route('cliente.enderecos.listar') }}"
            class="text-gray-400 hover:text-indigo-600 transition-colors">
@@ -19,7 +17,7 @@
         <h1 class="text-2xl font-bold text-gray-800">Editar Endereço</h1>
     </div>
 
-    {{-- Alerta de sucesso --}}
+    <!-- Alerta -->
     @if(session('sucesso'))
         <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -29,7 +27,7 @@
         </div>
     @endif
 
-    {{-- Card do formulário --}}
+    <!-- formulário -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
 
         <div class="bg-indigo-900 px-6 py-4">
@@ -46,7 +44,7 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Descrição --}}
+                <!-- Descrição -->
                 <div>
                     <label for="descricao" class="block text-sm font-semibold text-gray-700 mb-1">Descrição</label>
                     <input type="text" id="descricao" name="descricao"
@@ -58,7 +56,7 @@
                     @enderror
                 </div>
 
-                {{-- Logradouro --}}
+                <!-- Logradouro -->
                 <div>
                     <label for="logradouro" class="block text-sm font-semibold text-gray-700 mb-1">Logradouro</label>
                     <input type="text" id="logradouro" name="logradouro"
@@ -70,7 +68,7 @@
                     @enderror
                 </div>
 
-                {{-- Número + Bairro --}}
+                <!-- Número + Bairro -->
                 <div class="grid grid-cols-5 gap-4">
                     <div class="col-span-2">
                         <label for="numero" class="block text-sm font-semibold text-gray-700 mb-1">Número</label>
@@ -94,7 +92,7 @@
                     </div>
                 </div>
 
-                {{-- Estado --}}
+                <!-- Estado -->
                 <div>
                     <label for="id_estado" class="block text-sm font-semibold text-gray-700 mb-1">Estado</label>
                     <select id="id_estado"
@@ -110,7 +108,7 @@
                     </select>
                 </div>
 
-                {{-- Cidade --}}
+                <!-- Cidade -->
                 <div>
                     <label for="id_cidade" class="block text-sm font-semibold text-gray-700 mb-1">Cidade</label>
                     <select id="id_cidade" name="id_cidade"
@@ -126,7 +124,7 @@
                     @enderror
                 </div>
 
-                {{-- Botões --}}
+                <!-- Botões -->
                 <div class="flex justify-end gap-3 pt-2">
                     <a href="{{ route('cliente.enderecos.listar') }}"
                        class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors">
