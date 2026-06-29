@@ -50,6 +50,81 @@
         </div>
     </div>
 
+    <!-- Gráfico -->     
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8 mb-8">
+        <!-- Categoria mais populares -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Categorias mais populares</h2>
+            <canvas id="graficoCategoria"></canvas>
+        </div>
+
+        <!-- Receita diárioa -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                Receita diária — {{ now()->translatedFormat('F Y') }}
+            </h2>
+            <canvas id="graficoReceita"></canvas>
+        </div>
+    </div>
+
+    @push('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // Categorias mais populares — Barras
+            const ctxCat = document.getElementById('graficoCategoria').getContext('2d');
+            new Chart(ctxCat, {
+                type: 'bar',
+                data: {
+                    labels: @json($categoriasMaisPopulares->pluck('nome')),
+                    datasets: [{
+                        label: 'Nº de cursos',
+                        data: @json($categoriasMaisPopulares->pluck('produtos_count')),
+                        backgroundColor: [
+                            '#6366f1', '#8b5cf6', '#22c55e', '#f97316', '#3b82f6'
+                        ],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+
+            // Receita diária — Linha
+            const ctxRec = document.getElementById('graficoReceita').getContext('2d');
+            new Chart(ctxRec, {
+                type: 'line',
+                data: {
+                    labels: @json($receitaMensal->pluck('dia')),
+                    datasets: [{
+                        label: 'Receita (R$)',
+                        data: @json($receitaMensal->pluck('total')),
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => 'R$ ' + value.toLocaleString('pt-BR')
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    @endpush
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
