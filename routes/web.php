@@ -9,7 +9,8 @@ use App\Http\Controllers\EnderecoController;
 use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\VendaController;
+use App\Http\Controllers\VendaController; 
+use App\Http\Controllers\AdminController; 
 
 /*
 |--------------------------------------------------------------------------
@@ -60,7 +61,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/pagina', fn() => view('admin.admin_pagina'))->name('admin_pagina');
+    Route::get('/pagina', [AdminController::class, 'index'])->name('admin_pagina');
 
     // Usuários
     Route::get('/usuarios', [RegisteredUserController::class, 'list'])->name('usuarios.listar');

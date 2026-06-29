@@ -17,37 +17,39 @@
         </p>
     </div>
 
+    <!-- Dados de quantiedade -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-indigo-600">
             <p class="text-gray-500 text-sm">Usuários cadastrados</p>
-            <h2 class="text-4xl font-bold text-indigo-700 mt-2">
-                {{ $totalUsuarios ?? 5 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-indigo-700 mt-2">{{ $totalUsuarios }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-purple-600">
             <p class="text-gray-500 text-sm">Categorias cadastradas</p>
-            <h2 class="text-4xl font-bold text-purple-600 mt-2">
-                {{ $totalCategorias ?? 3 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-purple-600 mt-2">{{ $totalCategorias }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-green-600">
             <p class="text-gray-500 text-sm">Cursos disponíveis</p>
-            <h2 class="text-4xl font-bold text-green-600 mt-2">
-                {{ $totalCursos ?? 3 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-green-600 mt-2">{{ $totalCursos }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-orange-500">
             <p class="text-gray-500 text-sm">Cidades cadastradas</p>
-            <h2 class="text-4xl font-bold text-orange-500 mt-2">
-                {{ $totalCidades ?? 2 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-orange-500 mt-2">{{ $totalCidades }}</h2>
         </div>
 
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-blue-500">
+            <p class="text-gray-500 text-sm">Vendas realizadas</p>
+            <h2 class="text-4xl font-bold text-blue-500 mt-2">{{ $totalVendas }}</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-red-500">
+            <p class="text-gray-500 text-sm">Cursos sem estoque</p>
+            <h2 class="text-4xl font-bold text-red-500 mt-2">{{ $cursosSemEstoque }}</h2>
+        </div>
     </div>
+
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
