@@ -17,6 +17,8 @@ class Venda extends Model
         'user_id',
         'id_endereco',
         'valor_total',
+        'status_pagamento',
+        'cacapay_transaction_id',
     ];
 
     // Many-to-One: uma venda pertence a um usuário
