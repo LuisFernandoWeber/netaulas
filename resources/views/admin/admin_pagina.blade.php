@@ -17,37 +17,114 @@
         </p>
     </div>
 
+    <!-- Dados de quantiedade -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-indigo-600">
             <p class="text-gray-500 text-sm">Usuários cadastrados</p>
-            <h2 class="text-4xl font-bold text-indigo-700 mt-2">
-                {{ $totalUsuarios ?? 5 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-indigo-700 mt-2">{{ $totalUsuarios }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-purple-600">
             <p class="text-gray-500 text-sm">Categorias cadastradas</p>
-            <h2 class="text-4xl font-bold text-purple-600 mt-2">
-                {{ $totalCategorias ?? 3 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-purple-600 mt-2">{{ $totalCategorias }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-green-600">
             <p class="text-gray-500 text-sm">Cursos disponíveis</p>
-            <h2 class="text-4xl font-bold text-green-600 mt-2">
-                {{ $totalCursos ?? 3 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-green-600 mt-2">{{ $totalCursos }}</h2>
         </div>
 
         <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-orange-500">
             <p class="text-gray-500 text-sm">Cidades cadastradas</p>
-            <h2 class="text-4xl font-bold text-orange-500 mt-2">
-                {{ $totalCidades ?? 2 }}
-            </h2>
+            <h2 class="text-4xl font-bold text-orange-500 mt-2">{{ $totalCidades }}</h2>
         </div>
 
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-blue-500">
+            <p class="text-gray-500 text-sm">Vendas realizadas</p>
+            <h2 class="text-4xl font-bold text-blue-500 mt-2">{{ $totalVendas }}</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-4 border-red-500">
+            <p class="text-gray-500 text-sm">Cursos sem estoque</p>
+            <h2 class="text-4xl font-bold text-red-500 mt-2">{{ $cursosSemEstoque }}</h2>
+        </div>
     </div>
+
+    <!-- Gráfico -->     
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8 mb-8">
+        <!-- Categoria mais populares -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Categorias mais populares</h2>
+            <canvas id="graficoCategoria"></canvas>
+        </div>
+
+        <!-- Receita diárioa -->
+        <div class="bg-white rounded-2xl shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">
+                Receita diária — {{ now()->translatedFormat('F Y') }}
+            </h2>
+            <canvas id="graficoReceita"></canvas>
+        </div>
+    </div>
+
+    @push('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // Categorias mais populares — Barras
+            const ctxCat = document.getElementById('graficoCategoria').getContext('2d');
+            new Chart(ctxCat, {
+                type: 'bar',
+                data: {
+                    labels: @json($categoriasMaisPopulares->pluck('nome')),
+                    datasets: [{
+                        label: 'Nº de cursos',
+                        data: @json($categoriasMaisPopulares->pluck('produtos_count')),
+                        backgroundColor: [
+                            '#6366f1', '#8b5cf6', '#22c55e', '#f97316', '#3b82f6'
+                        ],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+
+            // Receita diária — Linha
+            const ctxRec = document.getElementById('graficoReceita').getContext('2d');
+            new Chart(ctxRec, {
+                type: 'line',
+                data: {
+                    labels: @json($receitaMensal->pluck('dia')),
+                    datasets: [{
+                        label: 'Receita (R$)',
+                        data: @json($receitaMensal->pluck('total')),
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => 'R$ ' + value.toLocaleString('pt-BR')
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    @endpush
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 

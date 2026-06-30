@@ -10,6 +10,7 @@ use App\Http\Controllers\CategoriaProdutoController;
 use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VendaController;
+use App\Http\Controllers\Admin\ConfiguracaoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,7 +61,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/pagina', fn() => view('admin.admin_pagina'))->name('admin_pagina');
+    Route::get('/pagina', [AdminController::class, 'index'])->name('admin_pagina');
 
     // Usuários
     Route::get('/usuarios', [RegisteredUserController::class, 'list'])->name('usuarios.listar');
@@ -97,6 +98,9 @@ Route::middleware(['auth', 'nivel:Administrador'])->prefix('admin')->name('admin
     // Fotos dos produtos/cursos
     Route::delete('/produtos/{idProduto}/fotos/{idFoto}', [ProdutoController::class, 'destroyFoto'])
         ->name('produtos.fotos.destroy');
+    
+    Route::get('/configuracoes', [ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
+    Route::put('/configuracoes', [ConfiguracaoController::class, 'update'])->name('configuracoes.update');
 });
 
 /*

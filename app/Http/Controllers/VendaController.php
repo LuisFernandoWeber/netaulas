@@ -8,6 +8,8 @@ use Illuminate\View\View;
 use App\Models\Venda;
 use App\Models\Produto;
 use App\Models\Endereco;
+use App\Services\CacapayService;
+use Throwable;
 
 class VendaController extends Controller
 {
@@ -94,9 +96,40 @@ class VendaController extends Controller
         $valorTotal = collect($carrinho)->sum(fn($item) => $item['preco'] * $item['quantidade']);
 
         $venda = Venda::create([
-            'user_id'     => auth()->id(),
+            'user_id' => auth()->id(),
             'id_endereco' => $endereco->id,
             'valor_total' => $valorTotal,
+            'status_pagamento' => 'pendente',
+        ]);
+
+        try {
+            $resultadoPagamento = app(CacapayService::class)->consultarPagamento(
+                auth()->user()->cpf,
+                $valorTotal,
+                $venda->id
+            );
+        } catch (Throwable $e) {
+            $venda->update([
+                'status_pagamento' => 'erro',
+            ]);
+
+            return redirect()->route('cliente.vendas.checkout')
+                ->with('erro', 'Não foi possível consultar o Caçapay. Tente novamente.');
+        }
+
+        if (!($resultadoPagamento['aprovado'] ?? false)) {
+            $venda->update([
+                'status_pagamento' => 'negado',
+                'cacapay_transaction_id' => $resultadoPagamento['transaction_id'] ?? null,
+            ]);
+
+            return redirect()->route('cliente.vendas.checkout')
+                ->with('erro', $resultadoPagamento['mensagem'] ?? 'Pagamento negado pelo Caçapay.');
+        }
+
+        $venda->update([
+            'status_pagamento' => 'aprovado',
+            'cacapay_transaction_id' => $resultadoPagamento['transaction_id'] ?? null,
         ]);
 
         foreach ($carrinho as $id => $item) {
