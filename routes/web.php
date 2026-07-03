@@ -11,6 +11,7 @@ use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VendaController;
 use App\Http\Controllers\Admin\ConfiguracaoController;
+use App\Http\Controllers\AdminController;
 
 /*
 |--------------------------------------------------------------------------

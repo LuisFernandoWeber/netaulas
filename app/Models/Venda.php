@@ -21,23 +21,47 @@ class Venda extends Model
         'cacapay_transaction_id',
     ];
 
-    // Many-to-One: uma venda pertence a um usuário
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Many-to-One: uma venda pertence a um endereço
     public function endereco(): BelongsTo
     {
         return $this->belongsTo(Endereco::class, 'id_endereco');
     }
 
-    // Many-to-Many: uma venda possui vários produtos (pivot com quantidade e subtotal)
     public function produtos(): BelongsToMany
     {
         return $this->belongsToMany(Produto::class, 'venda_produto', 'id_venda', 'id_produto')
                     ->withPivot('quantidade', 'subtotal')
                     ->withTimestamps();
+    }
+
+    public function getStatusPagamentoLabelAttribute(): string
+    {
+        return match ($this->status_pagamento) {
+            'aprovado' => 'Aprovado',
+            'negado' => 'Negado',
+            'erro' => 'Erro no pagamento',
+            'pendente' => 'Pendente',
+            default => 'Não informado',
+        };
+    }
+
+    public function getStatusPagamentoClasseAttribute(): string
+    {
+        return match ($this->status_pagamento) {
+            'aprovado' => 'bg-green-500/90 text-white',
+            'negado' => 'bg-red-500/90 text-white',
+            'erro' => 'bg-orange-500/90 text-white',
+            'pendente' => 'bg-yellow-500/90 text-white',
+            default => 'bg-gray-500/90 text-white',
+        };
+    }
+
+    public function pagamentoAprovado(): bool
+    {
+        return $this->status_pagamento === 'aprovado';
     }
 }

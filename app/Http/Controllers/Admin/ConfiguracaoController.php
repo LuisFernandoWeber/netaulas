@@ -13,7 +13,6 @@ class ConfiguracaoController extends Controller
         return view('admin.configuracoes.edit', [
             'cacapay_url' => Configuracao::getValor('cacapay_url'),
             'cacapay_token' => Configuracao::getValor('cacapay_token'),
-            'ga4_id' => Configuracao::getValor('ga4_id'),
         ]);
     }
 
@@ -22,7 +21,6 @@ class ConfiguracaoController extends Controller
         $dados = $request->validate([
             'cacapay_url' => ['nullable', 'url'],
             'cacapay_token' => ['nullable', 'string'],
-            'ga4_id' => ['nullable', 'string', 'max:50'],
         ]);
 
         foreach ($dados as $chave => $valor) {

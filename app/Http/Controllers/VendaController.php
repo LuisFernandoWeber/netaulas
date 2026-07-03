@@ -13,33 +13,30 @@ use Throwable;
 
 class VendaController extends Controller
 {
-    /**
-     * Exibe o formulário de checkout: lista endereços do cliente
-     * para que ele escolha o endereço de entrega.
-     */
     public function checkout(): View|RedirectResponse
     {
         $carrinho = session('carrinho', []);
 
         if (empty($carrinho)) {
             return redirect()->route('cliente.carrinho.index')
-                             ->with('erro', 'Seu carrinho está vazio.');
+                ->with('erro', 'Seu carrinho está vazio.');
         }
 
         $enderecos = Endereco::with('cidade.estado')
-                             ->where('user_id', auth()->id())
-                             ->get();
+            ->where('user_id', auth()->id())
+            ->get();
 
         if ($enderecos->isEmpty()) {
             return redirect()->route('cliente.enderecos.create')
-                             ->with('erro', 'Cadastre um endereço de entrega antes de finalizar a compra.');
+                ->with('erro', 'Cadastre um endereço antes de finalizar a compra.');
         }
 
         $idsJaComprados = Venda::where('user_id', auth()->id())
-                               ->with('produtos')
-                               ->get()
-                               ->flatMap(fn($venda) => $venda->produtos->pluck('id'))
-                               ->unique();
+            ->where('status_pagamento', 'aprovado')
+            ->with('produtos')
+            ->get()
+            ->flatMap(fn($venda) => $venda->produtos->pluck('id'))
+            ->unique();
 
         $cursosRepetidos = collect($carrinho)
             ->filter(fn($item, $id) => $idsJaComprados->contains($id))
@@ -51,9 +48,6 @@ class VendaController extends Controller
         return view('cliente.vendas.checkout', compact('carrinho', 'enderecos', 'total', 'cursosRepetidos'));
     }
 
-    /**
-     * Processa a compra.
-     */
     public function finalizar(Request $request): RedirectResponse
     {
         $request->validate([
@@ -64,22 +58,23 @@ class VendaController extends Controller
 
         if (empty($carrinho)) {
             return redirect()->route('cliente.carrinho.index')
-                             ->with('erro', 'Seu carrinho está vazio.');
+                ->with('erro', 'Seu carrinho está vazio.');
         }
 
         $endereco = Endereco::where('user_id', auth()->id())
-                            ->findOrFail($request->id_endereco);
+            ->findOrFail($request->id_endereco);
 
         $idsJaComprados = Venda::where('user_id', auth()->id())
-                               ->with('produtos')
-                               ->get()
-                               ->flatMap(fn($venda) => $venda->produtos->pluck('id'))
-                               ->unique();
+            ->where('status_pagamento', 'aprovado')
+            ->with('produtos')
+            ->get()
+            ->flatMap(fn($venda) => $venda->produtos->pluck('id'))
+            ->unique();
 
         foreach ($carrinho as $id => $item) {
             if ($idsJaComprados->contains($id)) {
                 return redirect()->route('cliente.carrinho.index')
-                                 ->with('erro', "Você já comprou o curso \"{$item['nome']}\" anteriormente. Remova-o do carrinho para continuar.");
+                    ->with('erro', "Você já comprou o curso \"{$item['nome']}\" anteriormente. Remova-o do carrinho para continuar.");
             }
         }
 
@@ -88,8 +83,9 @@ class VendaController extends Controller
 
             if (!$produto || $produto->quantidade < $item['quantidade']) {
                 $nome = $produto->nome ?? "ID {$id}";
+
                 return redirect()->route('cliente.carrinho.index')
-                                 ->with('erro', "Estoque insuficiente para \"{$nome}\". Ajuste a quantidade e tente novamente.");
+                    ->with('erro', "Estoque insuficiente para \"{$nome}\". Ajuste a quantidade e tente novamente.");
             }
         }
 
@@ -102,9 +98,19 @@ class VendaController extends Controller
             'status_pagamento' => 'pendente',
         ]);
 
+        foreach ($carrinho as $id => $item) {
+            $subtotal = $item['preco'] * $item['quantidade'];
+
+            $venda->produtos()->attach($id, [
+                'quantidade' => $item['quantidade'],
+                'subtotal' => $subtotal,
+            ]);
+        }
+
         try {
             $resultadoPagamento = app(CacapayService::class)->consultarPagamento(
                 auth()->user()->cpf,
+                auth()->user()->email,
                 $valorTotal,
                 $venda->id
             );
@@ -113,8 +119,8 @@ class VendaController extends Controller
                 'status_pagamento' => 'erro',
             ]);
 
-            return redirect()->route('cliente.vendas.checkout')
-                ->with('erro', 'Não foi possível consultar o Caçapay. Tente novamente.');
+            return redirect()->route('cliente.vendas.minhas_compras')
+                ->with('erro', 'Não foi possível consultar o Caçapay. A tentativa foi registrada.');
         }
 
         if (!($resultadoPagamento['aprovado'] ?? false)) {
@@ -123,7 +129,7 @@ class VendaController extends Controller
                 'cacapay_transaction_id' => $resultadoPagamento['transaction_id'] ?? null,
             ]);
 
-            return redirect()->route('cliente.vendas.checkout')
+            return redirect()->route('cliente.vendas.minhas_compras')
                 ->with('erro', $resultadoPagamento['mensagem'] ?? 'Pagamento negado pelo Caçapay.');
         }
 
@@ -133,13 +139,6 @@ class VendaController extends Controller
         ]);
 
         foreach ($carrinho as $id => $item) {
-            $subtotal = $item['preco'] * $item['quantidade'];
-
-            $venda->produtos()->attach($id, [
-                'quantidade' => $item['quantidade'],
-                'subtotal'   => $subtotal,
-            ]);
-
             Produto::where('id', $id)->decrement('quantidade', $item['quantidade']);
         }
 
@@ -148,26 +147,27 @@ class VendaController extends Controller
         return redirect()->route('cliente.vendas.sucesso', $venda->id);
     }
 
-    /**
-     * Tela de confirmação de compra realizada com sucesso.
-     */
     public function sucesso(int $id): View
     {
         $venda = Venda::with(['produtos.fotos', 'endereco.cidade.estado'])
-                      ->where('user_id', auth()->id())
-                      ->findOrFail($id);
+            ->where('user_id', auth()->id())
+            ->where('status_pagamento', 'aprovado')
+            ->findOrFail($id);
 
         return view('cliente.vendas.sucesso', compact('venda'));
     }
 
-    // Joga fora essa pora que não funciona e não vai dar tempo /////////////
     public function minhasCompras(Request $request): View
     {
-        $periodo = $request->query('periodo'); // null = todas
+        $periodo = $request->query('periodo');
 
-        $query = Venda::with(['produtos' => fn($q) => $q->with(['fotos' => fn($f) => $f->where('capa', true)])])
-                      ->where('user_id', auth()->id())
-                      ->orderByDesc('created_at');
+        $query = Venda::with([
+                'produtos' => fn($q) => $q->with([
+                    'fotos' => fn($f) => $f->where('capa', true)
+                ])
+            ])
+            ->where('user_id', auth()->id())
+            ->orderByDesc('created_at');
 
         if ($periodo && is_numeric($periodo)) {
             $query->where('created_at', '>=', now()->subDays((int) $periodo));
@@ -181,7 +181,10 @@ class VendaController extends Controller
     public function meusCursos(): View
     {
         $produtos = Produto::with(['fotos', 'categoria'])
-            ->whereHas('vendas', fn($q) => $q->where('user_id', auth()->id()))
+            ->whereHas('vendas', function ($q) {
+                $q->where('user_id', auth()->id())
+                  ->where('status_pagamento', 'aprovado');
+            })
             ->get();
 
         return view('cliente.vendas.meus_cursos', compact('produtos'));
@@ -189,23 +192,21 @@ class VendaController extends Controller
 
     public function assistirCurso(string $slug): View
     {
-        // Busca o produto pelo slug e garante que o usuário logado realmente comprou este curso
         $produto = Produto::where('slug', $slug)
-            ->whereHas('vendas', fn($q) => $q->where('user_id', auth()->id()))
-            ->firstOrFail(); // Retorna 404 se o curso não existir ou não foi comprado
+            ->whereHas('vendas', function ($q) {
+                $q->where('user_id', auth()->id())
+                  ->where('status_pagamento', 'aprovado');
+            })
+            ->firstOrFail();
 
-        // Retorne a view correspondente que você usará para o player de vídeo/aulas
         return view('cliente.vendas.assistir', compact('produto'));
     }
 
-    /**
-     * Detalhe de uma compra específica do cliente.
-     */
     public function detalheCompra(int $id): View
     {
         $venda = Venda::with(['produtos.fotos', 'endereco.cidade.estado'])
-                      ->where('user_id', auth()->id())
-                      ->findOrFail($id);
+            ->where('user_id', auth()->id())
+            ->findOrFail($id);
 
         return view('cliente.vendas.detalhe_compra', compact('venda'));
     }

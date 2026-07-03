@@ -179,6 +179,23 @@
                                         </a>
                                     </div>
 
+                                    
+                                    {{-- CONFIGURAÇÃO --}}
+                                    <div class="px-4 py-2">
+                                        <p class="text-xs uppercase text-gray-400 font-bold tracking-wide mb-1">
+                                            Configuração
+                                        </p>
+
+                                        <a href="{{ route('admin.configuracoes.edit') }}"
+                                           class="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700 transition-colors">
+                                            <span>Configurações</span>
+                                            <span>🚑</span>
+                                        </a>
+
+                                    </div>
+
+                                    <hr class="my-2 border-gray-100">
+
                                 </div>
 
                             </div>
@@ -252,6 +269,12 @@
                                    class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
                                     <span>👁️</span>
                                     <span>Ver Loja</span>
+                                </a>
+
+                                <a href="{{ route('admin.configuracoes.edit') }}"
+                                   class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
+                                    <span>👁️</span>
+                                    <span>Configuração</span>
                                 </a>
 
                                 <hr class="my-2 border-gray-100">

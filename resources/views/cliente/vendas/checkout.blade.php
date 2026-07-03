@@ -20,6 +20,18 @@
         Finalizar Compra
     </h1>
 
+    @if(session('erro'))
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 mb-6">
+            {{ session('erro') }}
+        </div>
+    @endif
+
+    @if(session('success'))
+        <div class="bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 mb-6">
+            {{ session('success') }}
+        </div>
+    @endif
+
     {{-- Aviso cursos repetidos --}}
     @if($cursosRepetidos->isNotEmpty())
         <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-xl px-4 py-3 mb-6">
